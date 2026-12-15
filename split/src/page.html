@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="__POLICY__">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>__TITLE__</title>
+<meta name="description" content="__DESCRIPTION__">
+<meta property="og:type" content="website">
+<meta property="og:url" content="__URL__">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESCRIPTION__">
+<meta property="og:image" content="__PREVIEW__">
+<link rel="canonical" href="__URL__">
+<link rel="alternate" hreflang="en" href="__BASE__">
+<link rel="alternate" hreflang="zh-Hans" href="__BASE__zh/">
+<link rel="icon" href="__ICON__">
+<style>__CSS__</style>
+</head>
+<body>
+<header><nav class="wrap flex">
+ <div class="wordmark">__MARK__ ⟪What came along?|随页带走⟫</div>
+ <div class="menu"><a href="#study" class="hide-mobile">⟪10 methods|十种拆法⟫</a><a href="#check">⟪Check my PDFs|查自己的 PDF⟫</a><button class="bare" type="button" id="lang">__SWITCH__</button></div>
+</nav></header>
+<main class="wrap">
+<section class="title">
+ <div class="eyebrow"><span class="seed"></span>⟪A PDF attachment check|PDF 附件核对⟫</div>
+ <h1>⟪One page. Both attachments?|只发一页，怎么带走了两份附件？⟫</h1>
+ <p>⟪Two slips, one for each plant. Each should carry just its own packing note. Split the same pages three ways and check what travels with them.|两张发货单，每张只该附自己的打包说明。下面三种做法，纸面看起来相同，带走的文件却不同。⟫</p>
+</section>
+<noscript>⟪Enable JavaScript for local PDF checks. In the two-page example with both files attached to the whole document, PDF.js 6.5.438 kept both with each page. qpdf 12.4.3 with an empty primary file kept neither.|本地检查需要 JavaScript。样例中两份附件都挂在整份文件上，PDF.js 6.5.438 提取每一页时都带走两份附件。qpdf 12.4.3 从空文档开始选页时留下零份。⟫</noscript>
+<section id="demo">
+ <div class="route">
+   <div class="tabs">
+    <button data-choice="copy" aria-pressed="true" type="button"><span>01</span> ⟪Extract pages|抽取单页⟫</button>
+    <button data-choice="drop" aria-pressed="false" type="button"><span>02</span> ⟪Start empty|从空白开始⟫</button>
+    <button data-choice="pin" aria-pressed="false" type="button"><span>03</span> ⟪Pin to pages|按页挂附件⟫</button>
+   </div>
+   <button class="link" id="saveSample" type="button">⟪Download these 3 PDFs|下载这组三份 PDF⟫ ↓</button>
+ </div>
+ <div class="experiment">
+  <div class="cards">
+   <article class="sample">
+    <div class="topline"><b>⟪Output 1|拆出文件 1⟫</b><span>FERN.PDF</span></div>
+    <img alt="FERN · fern.txt" src="__FERN__" width="720" height="583">
+    <ul id="bag1"></ul>
+   </article>
+   <article class="sample">
+    <div class="topline"><b>⟪Output 2|拆出文件 2⟫</b><span>POPPY.PDF</span></div>
+    <img alt="POPPY · poppy.txt" src="__POPPY__" width="720" height="583">
+    <ul id="bag2"></ul>
+   </article>
+  </div>
+  <div class="verdict">
+   <p class="eyebrow" id="routeLabel"></p>
+   <div aria-live="polite" aria-atomic="true"><h2 id="judgment"></h2><p id="reason"></p></div>
+   <button class="light" type="button" id="checkSample">⟪Check these files locally|拿这组文件实测⟫ ↘</button>
+   <p class="fine" id="routeHint"></p>
+  </div>
+ </div>
+ <p class="caption">⟪Fictional orders. The previews show the page bodies. Attached notes are real text files in the sample PDFs. Some readers hide them.|订单为虚构样例，预览只显示页面正文。打包说明是 PDF 内实际附带的文本文件，部分阅读器不展示附件。⟫</p>
+</section>
+<section id="check">
+ <div class="section-head">
+   <div class="eyebrow"><span class="seed"></span>⟪On your device · no upload|在本机处理 · 不上传⟫</div>
+   <h2>⟪Check before you send|发出去之前，核对附件⟫</h2>
+   <p>⟪Choose the PDFs you plan to send. Add the original to check for missing content. This reader checks the document attachment list and page file attachments. Keep the original copy.|选择准备发出的 PDF。加上原件还能查少了哪些内容。这里只读取文档附件目录和页面上的文件附件批注，请保留原件。⟫</p>
+ </div>
+ <div class="upload">
+  <div class="files">
+   <label class="drop" id="drop">
+    <input id="outFiles" type="file" multiple accept="application/pdf,.pdf">
+    <span class="icon">__STACK__</span>
+    <b>⟪Choose or drop the outgoing PDFs|选择或拖入准备发出的 PDF⟫</b>
+    <span class="secondary" id="outLabel"></span>
+   </label>
+   <label class="drop original">
+    <input id="source" type="file" accept="application/pdf,.pdf">
+    <b>＋ ⟪Original PDF · optional|选择原始 PDF · 可选⟫</b>
+    <span class="secondary" id="refLabel">⟪One file|一份原件⟫</span>
+   </label>
+  </div>
+  <div class="runrow">
+   <div class="actions"><button id="run" type="button">⟪Check files|开始核对⟫ →</button><button type="button" class="bare" id="removeSource" hidden>⟪Remove original|移除原件⟫</button><button type="button" id="clear" class="bare">⟪Clear|全部清空⟫</button></div>
+   <label class="expose"><input type="checkbox" id="showNames" autocomplete="off"> ⟪Show names on this screen|在本机显示文件名⟫</label>
+  </div>
+  <p class="fine">⟪Up to 60 trusted PDFs including the original. Up to 25 MiB each, 96 MiB total. No PDF is changed. The tool never opens the attached files in an application.|只用可信来源的 PDF。含原件最多 60 份，每份最多 25 MiB，合计 96 MiB。文件原样保留，附件只读取字节，不调用应用打开。⟫</p>
+  <details class="selection" id="selection" hidden><summary>⟪File order|核对文件顺序⟫</summary><ol id="fileList"></ol></details>
+  <div id="busy" hidden role="status"><div class="flex"><p id="live"></p><button id="stop" type="button" class="bare">⟪Cancel|取消⟫</button></div><progress id="progress" max="1" value="0"></progress></div>
+  <p id="error" role="alert" tabindex="-1" hidden></p>
+ </div>
+ <div class="report" id="report" hidden>
+  <div class="flex reportHead"><h3 id="reportName" tabindex="-1"></h3><button id="saveResult" type="button" class="bare">⟪Save report · JSON|保存报告 · JSON⟫ ↓</button></div>
+  <p id="screenNote"></p>
+  <div id="stats"></div>
+  <ul id="observations"></ul>
+  <h4>⟪Where each attachment appears|每份附件内容去了哪⟫</h4>
+  <p class="fine">⟪Each C number represents identical nonempty file bytes in this run. One attachment can appear in more than one place. Match the numbers to your intended recipients.|同一次检查中，相同的非空内容用同一 C 编号。一份附件可能在多处出现。请对照预期收件人核实去向。⟫</p>
+  <div id="map"></div>
+  <h4>⟪Review by PDF|逐份 PDF 核对⟫</h4>
+  <div id="inventory"></div>
+  <p class="fine">⟪The JSON report omits names, stable hashes, page text and file contents. It still includes sizes, counts and positions. Keep it private.|报告省去文件名、固定哈希、页面正文与附件内容。仍含大小、数量和位置，请自行保管。⟫</p>
+  <p class="scope">⟪This check cannot certify that a PDF is ready to share. Other stored data and attachments outside the two lists can remain. Check the intended documents yourself before sending.|核对范围只有两处。文件里可能仍有其他数据和未列出的附件。发送前请独立核对文件与收件人。⟫</p>
+ </div>
+</section>
+<section id="study">
+ <div class="section-head">
+   <div class="eyebrow">⟪5 inputs × 10 methods × 2 outputs|5 种输入 × 10 种拆法 × 2 个输出⟫</div>
+   <h2>⟪One page can keep both files or neither|页面相同，附件可能全留，也可能全丢⟫</h2>
+   <p>⟪With both notes attached to the whole document, 18 single-page outputs matched the original page body pixel for pixel in a 72 dpi rendering with annotations hidden. Eight carried both notes and ten carried neither.|两份说明都挂在整份文档时，有 18 个单页输出在隐藏批注、72 dpi 渲染下与原页正文逐像素相同。其中 8 份带着全部附件，10 份一个也没带。⟫</p>
+ </div>
+ <div class="table" tabindex="0">
+   <table><caption>⟪Distinct readable attachment contents in each output. The two sides agree in every cell.|每个单页输出中内容不同且可读的附件数。各格中，两页的数量均相同。⟫</caption>
+   <thead><tr><th>⟪Method|拆页方法⟫</th><th>⟪Document|整份文档⟫</th><th>⟪Page|按页⟫</th><th>⟪Mixed|混合⟫</th><th>⟪Both|双重引用⟫</th><th>⟪None|无附件⟫</th></tr></thead>
+   <tbody>__ROWS__</tbody></table>
+ </div>
+ <p class="caption">⟪Document = two notes in the attachment list. Page = one note pinned to each page. Mixed = one shared note plus a pin per page. Both = each note listed and pinned. None = control.|整份文档指附件目录里有两份说明。按页指每页挂一份。混合指文档挂一份共享说明、每页各挂一份。双重引用指两份说明各在目录和对应页面出现一次。无附件用作对照。⟫</p>
+ <p class="caption">⟪* In six PDFKit outputs, both readers listed a page attachment but could not recover its content. The PDFKit test uses a small macOS program. Other apps and versions can differ.|* PDFKit 的 6 份输出里，两种读取程序都能列出页面附件，但未能取到内容。这里用的是一段 macOS 程序，其他应用与版本行为可能不同。⟫</p>
+ <p class="caption">⟪Attachments may belong in every output. These are controlled cases. They say nothing about how often issues occur in everyday work.|有些附件原本就要发给所有人。这些对照只说明特定行为，无法估计日常发生的概率。⟫</p>
+ <div class="links">
+ <a href="https://github.com/tryu-ai/markdown-attachment-check/tree/main/split/study" id="evidence">⟪Reproduce all 100 outputs|复跑全部 100 份输出⟫ ↗</a>
+ <a href="https://github.com/mozilla/pdf.js/issues/22774">⟪Original PDF.js report|PDF.js 原始讨论⟫ ↗</a>
+ <a href="https://qpdf.readthedocs.io/en/stable/cli.html#page-selection">⟪qpdf page selection|qpdf 选页说明⟫ ↗</a>
+ </div>
+</section>
+<section id="limits">
+ <h2>⟪What the reader can see|能读到哪些内容⟫</h2>
+ <details><summary>⟪Scope and limits|核对范围与上限⟫</summary>
+ <p>⟪PDF.js 6.5.438 reads the attachment name tree and FileAttachment annotations. This can miss associated files stored only through AF, multimedia, links, older revisions, unused objects and nested files. It never scans page text, signatures or metadata for disclosure.|PDF.js 6.5.438 读取附件名称树和 FileAttachment 批注。只经 AF 关联的文件、多媒体、链接、旧修订、未引用对象和嵌套文件均可能漏掉。这里不检查页面正文、签名或元数据中的隐私。⟫</p>
+ <p>⟪The reader compares SHA-256 digests of the extracted bytes. A renamed file can still match. A one-byte edit makes a different item. Identical bytes inside several PDFs can be expected. Filenames use the base names reported by the reader. Repeated references inside one PDF count as a single destination.|按提取字节的 SHA-256 摘要比较。改名后仍可能匹配，任一字节变动都会分组。相同内容出现在多份文件里也可能合理。名称使用读取程序给出的文件名，同一份 PDF 里的多次引用只算一个去向。⟫</p>
+ <p>⟪Use current Chrome, Firefox or Safari with browser workers and secure hashing. The run checks up to 1,200 pages, 400 attachment references and 80 MiB of decoded data, with each attachment up to 16 MiB. The reader may allocate memory before checking these limits. Use only trusted inputs and review any partial result.|请使用支持后台线程和安全哈希的新版 Chrome、Firefox 或 Safari。每批最多检查 1,200 页、400 处引用、80 MiB 解码后内容，每份附件至多 16 MiB。读取时可能先分配内存再检查大小。仅处理可信来源文件，留意未完成的部分。⟫</p>
+ </details>
+ <details><summary>⟪Code and licenses|代码与许可证⟫</summary><pre>__LICENSE__</pre></details>
+</section>
+</main>
+<footer><div class="wrap flex"><a href="https://github.com/tryu-ai/markdown-attachment-check/tree/main/split">tryu-ai / Still Attached?</a><div class="links"><a id="paperTool" href="__PAPER__">⟪Compare figure text|核对合并后的图像描述⟫ ↗</a><a id="offline" href="index.html" download="pdf-attachment-check.html">⟪Save offline HTML|保存离线网页⟫ ↓</a></div></div></footer>
+<template id="clip"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m19 11-8.7 8.7a5.7 5.7 0 0 1-8-8L12 2a4 4 0 0 1 5.7 5.7L8.3 17a2 2 0 1 1-2.8-2.8l8.2-8.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg></template>
+<script>__JS__</script>
+</body></html>

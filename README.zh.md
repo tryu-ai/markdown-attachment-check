@@ -4,6 +4,8 @@
 
 [打开中文版](https://tryu-ai.github.io/markdown-attachment-check/zh/) · [只查一个文件夹](https://tryu-ai.github.io/markdown-attachment-check/zh/#one) · [English](README.md) · [复算公开实验](study/)
 
+**要拆分 PDF？** [核对每份文件带走了哪些附件](https://tryu-ai.github.io/markdown-attachment-check/split/zh/)，对照原件找漏项和重复内容。附[十种拆法的对照](split/study/README.zh.md)和命令行工具。
+
 **要合并 PDF？** [试试这两张卡](https://tryu-ai.github.io/markdown-attachment-check/paper/zh/#merge)，看看台阶会不会也被描述成拱桥。[图像描述复查](paper/README.zh.md)可以在本地对照 PDF 原件、合并结果和 LaTeX 源稿。
 
 [![文件都叫 cover.svg，左边是灯塔，右边是桥。](preview-zh.png)](https://tryu-ai.github.io/markdown-attachment-check/zh/)

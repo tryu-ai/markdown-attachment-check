@@ -4,6 +4,8 @@
 
 [Try the two pictures](https://tryu-ai.github.io/markdown-attachment-check/) · [Check one folder](https://tryu-ai.github.io/markdown-attachment-check/#one) · [中文](README.zh.md) · [Reproduce the study](study/)
 
+**Splitting a PDF?** [Check where the attachments went](https://tryu-ai.github.io/markdown-attachment-check/split/). See which files traveled with each page and compare the outputs to the original. [Ten extraction methods](split/study/) and a local CLI are included.
+
 **Working with PDFs?** [Merge these two test cards](https://tryu-ai.github.io/markdown-attachment-check/paper/#merge) and see if the stairs turn into an arch in the figure text. [Figure Text](paper/) checks PDF merges and LaTeX source locally.
 
 [![Still Attached compares two links to files named cover.svg. The lighthouse and the bridge have traded places.](preview.png)](https://tryu-ai.github.io/markdown-attachment-check/)

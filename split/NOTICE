@@ -1,0 +1,16 @@
+What came along? / 随页带走
+Copyright 2026 tryu-ai
+
+The original software, test documents and reporting are offered under
+Apache-2.0. Each standalone HTML file contains PDF.js 6.5.438
+(Mozilla Foundation) from pdfjs-dist. Its reader and worker were bundled
+together with the local attachment checker, minified, compressed and
+embedded. See ../paper/build/PDFjs-LICENSE.txt and
+../paper/build/THIRD_PARTY.txt. The upstream notice, license and bundled
+component notices are reproduced inside both pages.
+
+The two plant slips and their fictional attachments were generated from
+original vector instructions in study/samples.py. The demonstration
+outputs use PDF.js 6.5.438 and qpdf 12.4.3. The two thumbnails show the
+bodies rendered by Poppler 26.07.0. qpdf, Poppler, pypdf, pdf-lib, PDFBox,
+and PDFKit are not included in the application.

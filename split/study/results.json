@@ -1,0 +1,1742 @@
+{
+  "inputs": {
+    "catalog": "04b5011a29ae3d3502a909f05765af696d34cc9179bf47cb2d5b5acfc75284b0",
+    "dual": "50e871920ca198ea53df82da1ccc65fa7de5559c4ce0395a43bcc9c5c4cebe75",
+    "mixed": "117a024d14b749a2788f738d842c2f8e5cec591af4b400ff181f5aad678709ce",
+    "none": "f05fd1c8ed9256e4c94ea177485bc16e89ce0284ab29c70a1c36b9b949873c9a",
+    "page": "d6f910eac3df67cd2e549f3cc065eb078989eedbcddb67fa57ae363634ccc9c9"
+  },
+  "payloads": {
+    "both.txt": "9262c4497eed1c7067e6fa40ef143c17bbf616d782ac690aeeeb666a5b0ed52c",
+    "fern.txt": "da24d3c45e3b5416f8b7f8356420901c585886fea950a08ad63120f00477da96",
+    "poppy.txt": "a4f6f95007739734882c8e6a8996cbded0a654a825343270cdade5d930e79819"
+  },
+  "runs": {
+    "pdfLib": [
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      }
+    ],
+    "pdfbox": [
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      }
+    ],
+    "pdfjs": [
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 2,
+        "document": [
+          "both.txt"
+        ],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 2,
+        "document": [
+          "both.txt"
+        ],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 3,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 3,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      }
+    ],
+    "pdfkit": [
+      {
+        "bodyMatch": false,
+        "case": "catalog",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": false,
+        "case": "catalog",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": false,
+        "case": "page",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 1,
+        "textMatch": true,
+        "unreadable": [
+          "fern.txt"
+        ]
+      },
+      {
+        "bodyMatch": false,
+        "case": "page",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 1,
+        "textMatch": true,
+        "unreadable": [
+          "poppy.txt"
+        ]
+      },
+      {
+        "bodyMatch": false,
+        "case": "mixed",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 1,
+        "textMatch": true,
+        "unreadable": [
+          "fern.txt"
+        ]
+      },
+      {
+        "bodyMatch": false,
+        "case": "mixed",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 1,
+        "textMatch": true,
+        "unreadable": [
+          "poppy.txt"
+        ]
+      },
+      {
+        "bodyMatch": false,
+        "case": "dual",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 1,
+        "textMatch": true,
+        "unreadable": [
+          "fern.txt"
+        ]
+      },
+      {
+        "bodyMatch": false,
+        "case": "dual",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 1,
+        "textMatch": true,
+        "unreadable": [
+          "poppy.txt"
+        ]
+      },
+      {
+        "bodyMatch": false,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": false,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      }
+    ],
+    "pdfseparate": [
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 2,
+        "document": [
+          "both.txt"
+        ],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 2,
+        "document": [
+          "both.txt"
+        ],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 3,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 3,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      }
+    ],
+    "pypdfAdd": [
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      }
+    ],
+    "pypdfRemove": [
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 2,
+        "document": [
+          "both.txt"
+        ],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 2,
+        "document": [
+          "both.txt"
+        ],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 3,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 3,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      }
+    ],
+    "qpdfEmpty": [
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      }
+    ],
+    "qpdfKeep": [
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 2,
+        "document": [
+          "both.txt"
+        ],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 2,
+        "document": [
+          "both.txt"
+        ],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 2,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 3,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 2,
+        "document": [
+          "fern.txt",
+          "poppy.txt"
+        ],
+        "other": true,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 3,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      }
+    ],
+    "qpdfSplit": [
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "catalog",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "page",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "mixed",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [
+          "fern.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "dual",
+        "distinct": 1,
+        "document": [],
+        "other": false,
+        "own": true,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [
+          "poppy.txt"
+        ],
+        "popplerCount": 1,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 1,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      },
+      {
+        "bodyMatch": true,
+        "case": "none",
+        "distinct": 0,
+        "document": [],
+        "other": false,
+        "own": false,
+        "page": 2,
+        "payloadsMatch": true,
+        "pins": [],
+        "popplerCount": 0,
+        "popplerFailures": 0,
+        "textMatch": true,
+        "unreadable": []
+      }
+    ]
+  },
+  "versions": {
+    "Node": "v26.0.0",
+    "PDFBox": "3.0.8",
+    "PDFKit macOS": "26.5.1",
+    "Poppler": "26.07.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "pypdf": "7.3.1",
+    "qpdf": "12.4.3"
+  }
+}
