@@ -1,0 +1,10 @@
+{
+  "name": "still-attached-build",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "mdast-util-from-markdown": "2.1.0"
+  }
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "name": "microsoft/Data-Science-For-Beginners",
+    "sha": "644fce30889ced7576f678a36f5ccb9e5fe6aa50",
+    "date": "2026-12-13T10:11:22Z",
+    "result": {
+      "files": 14117,
+      "volume": 929375503,
+      "manifest": "0ad47daef0d695936679f2c2f4fb3696fdcb2b565f5eeff2d09a2e72a2ec7fa1",
+      "notes": 3924,
+      "images": 10193,
+      "notesWithMatches": 1845,
+      "matched": 8981,
+      "uniqueImages": 5800,
+      "repeatedReferencedNamesWithDifferentBytes": 160,
+      "linksInConflictGroups": 5799,
+      "onePerName": 5102,
+      "groups": 56,
+      "onePerNamePerGroup": 10,
+      "firstInTree": 5521,
+      "notesAffectedByFirst": 1612,
+      "referenceManifest": "f0a8d9b820bc75952cd5a975307a08f69c0a6e2cca2faab8eebbe3c8742e1d54",
+      "checks": {
+        "move": {
+          "same": 8981,
+          "different": 0,
+          "foundOriginal": 0
+        },
+        "onePerName": {
+          "same": 3879,
+          "different": 5102,
+          "foundOriginal": 5102
+        },
+        "byTranslation": {
+          "same": 8971,
+          "different": 10,
+          "foundOriginal": 10
+        }
+      }
+    }
+  },
+  {
+    "name": "microsoft/ML-For-Beginners",
+    "sha": "85988824debace5f01a9fef79f1f5cb9f862f81a",
+    "date": "2026-12-12T20:49:59Z",
+    "result": {
+      "files": 14383,
+      "volume": 765659108,
+      "manifest": "0b0552eff5302f79126b0c64fe7a297c022e731875884265f03c37b13850ef0c",
+      "notes": 5582,
+      "images": 8801,
+      "notesWithMatches": 1909,
+      "matched": 6106,
+      "uniqueImages": 3417,
+      "repeatedReferencedNamesWithDifferentBytes": 88,
+      "linksInConflictGroups": 2855,
+      "onePerName": 2573,
+      "groups": 56,
+      "onePerNamePerGroup": 46,
+      "firstInTree": 2737,
+      "notesAffectedByFirst": 929,
+      "referenceManifest": "3791dead6e49a23f0ca73d46ecff44ad53263826f718c758e51d323dafa5a702",
+      "checks": {
+        "move": {
+          "same": 6106,
+          "different": 0,
+          "foundOriginal": 0
+        },
+        "onePerName": {
+          "same": 3533,
+          "different": 2573,
+          "foundOriginal": 2573
+        },
+        "byTranslation": {
+          "same": 6060,
+          "different": 46,
+          "foundOriginal": 46
+        }
+      }
+    }
+  },
+  {
+    "name": "electron/electron",
+    "sha": "f23f68dc5bc61ac3755da83e5bf7fe72bae6ab62",
+    "date": "2026-12-14T19:01:35Z",
+    "result": {
+      "files": 377,
+      "volume": 13593849,
+      "manifest": "974b0ae133647dca6f893b6ee442f15c68a63baa3567c6fb729cdbfffbe2e2f2",
+      "notes": 321,
+      "images": 56,
+      "notesWithMatches": 15,
+      "matched": 30,
+      "uniqueImages": 28,
+      "repeatedReferencedNamesWithDifferentBytes": 0,
+      "linksInConflictGroups": 0,
+      "onePerName": 0,
+      "groups": 1,
+      "onePerNamePerGroup": 0,
+      "firstInTree": 0,
+      "notesAffectedByFirst": 0,
+      "referenceManifest": "3f15c68281ef993b332f3aaffcce6c3fab161c89834099a2ca21663dfb1193f3",
+      "checks": {
+        "move": {
+          "same": 30,
+          "different": 0,
+          "foundOriginal": 0
+        },
+        "onePerName": {
+          "same": 30,
+          "different": 0,
+          "foundOriginal": 0
+        },
+        "byTranslation": {
+          "same": 30,
+          "different": 0,
+          "foundOriginal": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "mkdocs/mkdocs",
+    "sha": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+    "date": "2025-10-20T13:17:06Z",
+    "result": {
+      "files": 52,
+      "volume": 1355737,
+      "manifest": "e3204f0c5f48029a7db213f46e38265616a931e65c5d4eb7e0e0d11a070f8deb",
+      "notes": 37,
+      "images": 15,
+      "notesWithMatches": 11,
+      "matched": 27,
+      "uniqueImages": 10,
+      "repeatedReferencedNamesWithDifferentBytes": 1,
+      "linksInConflictGroups": 18,
+      "onePerName": 8,
+      "groups": 1,
+      "onePerNamePerGroup": 8,
+      "firstInTree": 8,
+      "notesAffectedByFirst": 6,
+      "referenceManifest": "5e4894617e3fba5c588f4cb85ec0620d08cadadd1f17af29ec69356da4d48242",
+      "checks": {
+        "move": {
+          "same": 27,
+          "different": 0,
+          "foundOriginal": 0
+        },
+        "onePerName": {
+          "same": 19,
+          "different": 8,
+          "foundOriginal": 8
+        },
+        "byTranslation": {
+          "same": 19,
+          "different": 8,
+          "foundOriginal": 8
+        }
+      }
+    }
+  },
+  {
+    "name": "vitejs/vite",
+    "sha": "c88b7c42d606c79af71a43bb9275f72fdd1145ab",
+    "date": "2026-12-15T11:23:30Z",
+    "result": {
+      "files": 273,
+      "volume": 13334039,
+      "manifest": "9f63d0d599ecfc5f7cbf82122f7b637aac51c136420bf577928972f682dd2427",
+      "notes": 83,
+      "images": 190,
+      "notesWithMatches": 8,
+      "matched": 13,
+      "uniqueImages": 13,
+      "repeatedReferencedNamesWithDifferentBytes": 0,
+      "linksInConflictGroups": 0,
+      "onePerName": 0,
+      "groups": 1,
+      "onePerNamePerGroup": 0,
+      "firstInTree": 0,
+      "notesAffectedByFirst": 0,
+      "referenceManifest": "df9b90f590cc936ebf8c21b5bae4660d552cbbbcd9c228448c0dda8e44c95408",
+      "checks": {
+        "move": {
+          "same": 13,
+          "different": 0,
+          "foundOriginal": 0
+        },
+        "onePerName": {
+          "same": 13,
+          "different": 0,
+          "foundOriginal": 0
+        },
+        "byTranslation": {
+          "same": 13,
+          "different": 0,
+          "foundOriginal": 0
+        }
+      }
+    }
+  }
+]

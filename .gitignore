@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+.DS_Store
+*.pyc
+mkdocs-control.zip
+/mkdocs-2862536793b3c67d9d83c33e0dd6d50a791928f8/
