@@ -1,0 +1,327 @@
+{
+  "classSHA256": "240f8f02aeda394e2912b75751d0cbb671f59159001fc09d6bef682093df4f1b",
+  "poppler": "pdftoppm version 26.07.0",
+  "results": [
+    {
+      "engine": "lualatex",
+      "tagging": true,
+      "dpi": 115,
+      "renderedPages": [
+        "ccab1d4f182f2031b5d6c56f206227225988a0ea982295d154da47c196bf3870"
+      ],
+      "rows": [
+        {
+          "case": "none",
+          "source": "8faff9339eedfd35050bc3c74c73ee6aba3a737c473d89cb9d7438f9dc657617",
+          "pages": 1,
+          "structure": true,
+          "figureAlt": [
+            "bridge.pdf"
+          ],
+          "classWarning": 1,
+          "tagWarning": 1
+        },
+        {
+          "case": "legacy",
+          "source": "b80668c52bc1c26c0102b2e448c624f28be3e5c8a5170fab3e33d9c2a347bdb1",
+          "pages": 1,
+          "structure": true,
+          "figureAlt": [
+            "bridge.pdf"
+          ],
+          "classWarning": 0,
+          "tagWarning": 1
+        },
+        {
+          "case": "alt",
+          "source": "7e46fbac7ce90fcf31e5d5f0556095d503dd92d0e97892a0006f22a52bccfe49",
+          "pages": 1,
+          "structure": true,
+          "figureAlt": [
+            "Two piers support a flat deck across a 40 metre gap."
+          ],
+          "classWarning": 1,
+          "tagWarning": 0
+        },
+        {
+          "case": "both",
+          "source": "64b95c2255e37fa379e04a43697157a60d11ef20db4400ed7a64be2b77ed4ed8",
+          "pages": 1,
+          "structure": true,
+          "figureAlt": [
+            "Two piers support a flat deck across a 40 metre gap."
+          ],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "clash",
+          "source": "081db3d4d61f30bcc4de552e8afe81c281a1c45c29944e154363889e9c2b72b0",
+          "pages": 1,
+          "structure": true,
+          "figureAlt": [
+            "Two tall pylons hold up a curved deck 14 metres long."
+          ],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "stale",
+          "source": "dc19ccd0931fc4746868712bdafcccc66d5f259038374c0db3e143d9cbfe58e5",
+          "pages": 1,
+          "structure": true,
+          "figureAlt": [
+            "Two tall pylons hold up a curved deck 14 metres long."
+          ],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "empty",
+          "source": "ee0da9b3ececd6537f211242a1997e5789d0768caeb6c78094f744d180a408ef",
+          "pages": 1,
+          "structure": true,
+          "figureAlt": [
+            "bridge.pdf"
+          ],
+          "classWarning": 0,
+          "tagWarning": 1
+        }
+      ]
+    },
+    {
+      "engine": "lualatex",
+      "tagging": false,
+      "dpi": 115,
+      "renderedPages": [
+        "08c072995c0e58ccb5b03bc234e4f2efd12a72db5d332141a49daa68ff1e99bb"
+      ],
+      "rows": [
+        {
+          "case": "none",
+          "source": "5b0a5654cf6f63926f8b27c1a516b3ec84ed3ca2111dce3538dd47eda076f5e5",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 1,
+          "tagWarning": 0
+        },
+        {
+          "case": "legacy",
+          "source": "83b525b173d8feff12064bed4cdef0d10db5a05bbd697116c5ff8e3607aa5022",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "alt",
+          "source": "9ea1545dec0f0c366ed93deb299fb2ec0c1c19d82a3a1aa213283896012fd71c",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 1,
+          "tagWarning": 0
+        },
+        {
+          "case": "both",
+          "source": "75fde6073a125f19845186b056c264566fa97fb48be8d5206cf099a304ff291b",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "clash",
+          "source": "d892d580fa40202ba8853b1ecc986c499e0feb3879da7b251f8a5f15f7f63484",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "stale",
+          "source": "78139e92d6e74b326ca2fd8449efd7db64d1bd07229c03cf691afe00ff0bf1ce",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "empty",
+          "source": "6be37983ccc855ce316a1164003d506f31fb775e2557873bcbe14a8f4b72b1cc",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 0,
+          "tagWarning": 0
+        }
+      ]
+    },
+    {
+      "engine": "pdflatex",
+      "tagging": true,
+      "dpi": 115,
+      "renderedPages": [
+        "835c267d6895172df0bbefcfabe5e52244ab4c3c53888dc82b84ba8bf2c51955",
+        "5b9b5ee305108b9bb6677eaab30fc0157ee07ca3e559084a4862872c2fa9ba27"
+      ],
+      "rows": [
+        {
+          "case": "none",
+          "source": "8faff9339eedfd35050bc3c74c73ee6aba3a737c473d89cb9d7438f9dc657617",
+          "pages": 2,
+          "structure": true,
+          "figureAlt": [
+            "bridge.pdf"
+          ],
+          "classWarning": 1,
+          "tagWarning": 1
+        },
+        {
+          "case": "legacy",
+          "source": "b80668c52bc1c26c0102b2e448c624f28be3e5c8a5170fab3e33d9c2a347bdb1",
+          "pages": 2,
+          "structure": true,
+          "figureAlt": [
+            "bridge.pdf"
+          ],
+          "classWarning": 0,
+          "tagWarning": 1
+        },
+        {
+          "case": "alt",
+          "source": "7e46fbac7ce90fcf31e5d5f0556095d503dd92d0e97892a0006f22a52bccfe49",
+          "pages": 2,
+          "structure": true,
+          "figureAlt": [
+            "Two piers support a flat deck across a 40 metre gap."
+          ],
+          "classWarning": 1,
+          "tagWarning": 0
+        },
+        {
+          "case": "both",
+          "source": "64b95c2255e37fa379e04a43697157a60d11ef20db4400ed7a64be2b77ed4ed8",
+          "pages": 2,
+          "structure": true,
+          "figureAlt": [
+            "Two piers support a flat deck across a 40 metre gap."
+          ],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "clash",
+          "source": "081db3d4d61f30bcc4de552e8afe81c281a1c45c29944e154363889e9c2b72b0",
+          "pages": 2,
+          "structure": true,
+          "figureAlt": [
+            "Two tall pylons hold up a curved deck 14 metres long."
+          ],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "stale",
+          "source": "dc19ccd0931fc4746868712bdafcccc66d5f259038374c0db3e143d9cbfe58e5",
+          "pages": 2,
+          "structure": true,
+          "figureAlt": [
+            "Two tall pylons hold up a curved deck 14 metres long."
+          ],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "empty",
+          "source": "ee0da9b3ececd6537f211242a1997e5789d0768caeb6c78094f744d180a408ef",
+          "pages": 2,
+          "structure": true,
+          "figureAlt": [
+            "bridge.pdf"
+          ],
+          "classWarning": 0,
+          "tagWarning": 1
+        }
+      ]
+    },
+    {
+      "engine": "pdflatex",
+      "tagging": false,
+      "dpi": 115,
+      "renderedPages": [
+        "764c22229f958a79495debcdb92e2c6d06ef9c37af4f8b526f78917f2a017667"
+      ],
+      "rows": [
+        {
+          "case": "none",
+          "source": "5b0a5654cf6f63926f8b27c1a516b3ec84ed3ca2111dce3538dd47eda076f5e5",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 1,
+          "tagWarning": 0
+        },
+        {
+          "case": "legacy",
+          "source": "83b525b173d8feff12064bed4cdef0d10db5a05bbd697116c5ff8e3607aa5022",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "alt",
+          "source": "9ea1545dec0f0c366ed93deb299fb2ec0c1c19d82a3a1aa213283896012fd71c",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 1,
+          "tagWarning": 0
+        },
+        {
+          "case": "both",
+          "source": "75fde6073a125f19845186b056c264566fa97fb48be8d5206cf099a304ff291b",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "clash",
+          "source": "d892d580fa40202ba8853b1ecc986c499e0feb3879da7b251f8a5f15f7f63484",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "stale",
+          "source": "78139e92d6e74b326ca2fd8449efd7db64d1bd07229c03cf691afe00ff0bf1ce",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 0,
+          "tagWarning": 0
+        },
+        {
+          "case": "empty",
+          "source": "6be37983ccc855ce316a1164003d506f31fb775e2557873bcbe14a8f4b72b1cc",
+          "pages": 1,
+          "structure": false,
+          "figureAlt": [],
+          "classWarning": 0,
+          "tagWarning": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,802 @@
+{
+  "inputs": {
+    "alt": "b165ca7e42b6e2698b8cc2a34dced9e1d209b59e3bd00e28e837b0fd09af6a69",
+    "arch": "0726b6c47e1cbdb6e933951c5bc7af323fb357170bc4fdf308889f21ad1eb766",
+    "both": "df0d99b780e4df2e9f68f4b61c2b73c1b9b525d84e0be96830c51eac6e33558b",
+    "bridge": "7127b15dbbcbe26ed1d67cdb41a613626b65390344626f7b1f330fe5472be3c0",
+    "clash": "3ac2f68da52ab80f97c32fdca941a7bccf8753f2e72ed83ef1f4567295fc21f4",
+    "legacy": "a9c86c471c10a7446926bd96e7d54e872f20bb63832db0ed27b89fae932a6e51",
+    "steps": "7eaed06b1032b21d47d8a1f548ee596b20777c8747b277f1168ef99e9861ca0e"
+  },
+  "alternatives": {
+    "arch": "A bridge with one round arch crosses three lines of water.",
+    "both": "Two piers support a flat deck across a 40 metre gap.",
+    "clash": "Two tall pylons hold up a curved deck 14 metres long.",
+    "legacy": "bridge.pdf",
+    "steps": "Four steps rise to the right. An orange ball rests on the top step."
+  },
+  "cases": [
+    [
+      "both",
+      "clash"
+    ],
+    [
+      "clash",
+      "both"
+    ],
+    [
+      "both",
+      "both"
+    ],
+    [
+      "both",
+      "legacy"
+    ],
+    [
+      "bridge",
+      "both",
+      "clash"
+    ],
+    [
+      "both",
+      "bridge",
+      "clash"
+    ],
+    [
+      "both",
+      "clash",
+      "bridge"
+    ],
+    [
+      "bridge",
+      "both"
+    ],
+    [
+      "both",
+      "alt"
+    ],
+    [
+      "arch",
+      "steps"
+    ]
+  ],
+  "runs": {
+    "pypdf": {
+      "version": "7.3.1",
+      "rows": [
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        }
+      ]
+    },
+    "pdfunite": {
+      "version": "pdfunite version 26.07.0",
+      "rows": [
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        }
+      ]
+    },
+    "pdfwrite": {
+      "version": "10.07.1",
+      "rows": [
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            true,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        }
+      ]
+    },
+    "PDFBox": {
+      "version": "3.0.8",
+      "rows": [
+        {
+          "pages": 2,
+          "hasTree": true,
+          "figureTexts": [
+            "both",
+            "clash"
+          ],
+          "sameMultiset": true,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 33
+        },
+        {
+          "pages": 2,
+          "hasTree": true,
+          "figureTexts": [
+            "clash",
+            "both"
+          ],
+          "sameMultiset": true,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 33
+        },
+        {
+          "pages": 2,
+          "hasTree": true,
+          "figureTexts": [
+            "both",
+            "both"
+          ],
+          "sameMultiset": true,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 33
+        },
+        {
+          "pages": 2,
+          "hasTree": true,
+          "figureTexts": [
+            "both",
+            "legacy"
+          ],
+          "sameMultiset": true,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 33
+        },
+        {
+          "pages": 3,
+          "hasTree": true,
+          "figureTexts": [
+            "both",
+            "clash"
+          ],
+          "sameMultiset": true,
+          "samePixels": [
+            true,
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 33
+        },
+        {
+          "pages": 3,
+          "hasTree": true,
+          "figureTexts": [
+            "both",
+            "clash"
+          ],
+          "sameMultiset": true,
+          "samePixels": [
+            true,
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 33
+        },
+        {
+          "pages": 3,
+          "hasTree": true,
+          "figureTexts": [
+            "both",
+            "clash"
+          ],
+          "sameMultiset": true,
+          "samePixels": [
+            true,
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 33
+        },
+        {
+          "pages": 2,
+          "hasTree": true,
+          "figureTexts": [
+            "both"
+          ],
+          "sameMultiset": true,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": true,
+          "figureTexts": [
+            "both",
+            "both"
+          ],
+          "sameMultiset": true,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 33
+        },
+        {
+          "pages": 2,
+          "hasTree": true,
+          "figureTexts": [
+            "arch",
+            "steps"
+          ],
+          "sameMultiset": true,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        }
+      ]
+    },
+    "pdf-lib": {
+      "version": "1.17.1",
+      "rows": [
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        }
+      ]
+    },
+    "PDFKit": {
+      "version": "macOS 26",
+      "rows": [
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            true,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 3,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false,
+            true
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            true,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        },
+        {
+          "pages": 2,
+          "hasTree": false,
+          "figureTexts": [],
+          "sameMultiset": false,
+          "samePixels": [
+            false,
+            false
+          ],
+          "duplicateIDWarnings": 0
+        }
+      ]
+    }
+  }
+}

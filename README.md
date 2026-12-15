@@ -4,6 +4,8 @@
 
 [Try the two pictures](https://tryu-ai.github.io/markdown-attachment-check/) · [Check one folder](https://tryu-ai.github.io/markdown-attachment-check/#one) · [中文](README.zh.md) · [Reproduce the study](study/)
 
+**Working with PDFs?** [Merge these two test cards](https://tryu-ai.github.io/markdown-attachment-check/paper/#merge) and see if the stairs turn into an arch in the figure text. [Figure Text](paper/) checks PDF merges and LaTeX source locally.
+
 [![Still Attached compares two links to files named cover.svg. The lighthouse and the bridge have traded places.](preview.png)](https://tryu-ai.github.io/markdown-attachment-check/)
 
 A folder diff can say every picture survived. A link checker can say every path opens. Swap the two destinations in the notes and both statements are still true. This tool **compares the bytes at each paired attachment position** and looks for the original elsewhere in the new folder.

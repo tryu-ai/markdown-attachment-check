@@ -41,6 +41,7 @@ export function guide(zh) {
    <p class="tutorial"><a href="index.html" download="${zh ? "still-attached-zh" : "still-attached"}.html">${t("Save this checker offline ↓", "保存离线检查页 ↓")}</a> · <a id="sampleZip" href="data:application/zip;base64,__EXAMPLE__" download="still-attached-example.zip">${t("Sample ZIP ↓", "示例压缩包 ↓")}</a></p>
   </div>
   <div>
+   <p class="tutorial">${link("https://tryu-ai.github.io/markdown-attachment-check/paper/" + (zh ? "zh/" : "") + "#merge", t("Merging PDFs? Test whether figure descriptions survive ↗", "合并 PDF 后，图像描述还在吗？用两张卡试试 ↗"))}</p>
    ${faq(
      t("Which folder should I choose?", "该选哪个文件夹？"),
      t(

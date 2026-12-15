@@ -1,0 +1,89 @@
+%PDF-1.7
+% cards
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Lang (en-US) /MarkInfo << /Marked true >> /StructTreeRoot 7 0 R /ViewerPreferences << /DisplayDocTitle true >> >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 512 320] /StructParents 0 /Tabs /S /Resources << /Font << /H 5 0 R /R 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 705 >>
+stream
+/Artifact BMC
+0.98 0.97 0.94 rg
+0 0 512 320 re f
+0.79 0.83 0.79 RG 0.8 w 32 248 m 480 248 l S
+EMC
+/H1 <</MCID 0>> BDC
+0.07 0.22 0.20 rg
+BT /H 21 Tf 32 269 Td (The steps) Tj ET
+0.04 0.36 0.31 rg
+BT /H 11 Tf 404 271 Td (CARD  02 / 02) Tj ET
+EMC
+/Figure <</MCID 1>> BDC
+0.04 0.36 0.31 rg
+134 80 m 134 105 l 195 105 l 195 130 l 256 130 l
+256 155 l 317 155 l 317 180 l 378 180 l 378 80 l h f
+0.85 0.29 0.12 rg
+363 195 m 363 203.284 356.284 210 348 210 c
+339.716 210 333 203.284 333 195 c
+333 186.716 339.716 180 348 180 c
+356.284 180 363 186.716 363 195 c f
+EMC
+/P <</MCID 2>> BDC
+0.07 0.22 0.20 rg
+BT /R 11 Tf 32 32 Td (Merge both cards, then look for two figure descriptions in the resulting PDF.) Tj ET
+EMC
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /StructTreeRoot /K [8 0 R] /ParentTree 12 0 R /ParentTreeNextKey 1 >>
+endobj
+8 0 obj
+<< /Type /StructElem /S /Document /P 7 0 R /K [9 0 R 10 0 R 11 0 R] >>
+endobj
+9 0 obj
+<< /Type /StructElem /S /H1 /P 8 0 R /Pg 3 0 R /K 0 >>
+endobj
+10 0 obj
+<< /Type /StructElem /S /Figure /P 8 0 R /Pg 3 0 R /K 1 /Alt (Four steps rise to the right. An orange ball rests on the top step.) >>
+endobj
+11 0 obj
+<< /Type /StructElem /S /P /P 8 0 R /Pg 3 0 R /K 2 >>
+endobj
+12 0 obj
+<< /Nums [0 [9 0 R 10 0 R 11 0 R]] >>
+endobj
+13 0 obj
+<< /Title (The steps - figure text test 02) >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000017 00000 n 
+0000000178 00000 n 
+0000000235 00000 n 
+0000000395 00000 n 
+0000001150 00000 n 
+0000001252 00000 n 
+0000001349 00000 n 
+0000001443 00000 n 
+0000001529 00000 n 
+0000001599 00000 n 
+0000001749 00000 n 
+0000001819 00000 n 
+0000001873 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R /Info 13 0 R >>
+startxref
+1936
+%%EOF

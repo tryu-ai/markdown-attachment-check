@@ -11,3 +11,6 @@ Each standalone page includes those notices under the parser licenses menu.
 Course and software repositories linked from study/ remain with their respective
 authors. The study distributes counts and hashes. The example illustrations
 and notes were created for this tool.
+
+The Figure Text companion in paper/ includes PDF.js. See paper/NOTICE,
+paper/build/PDFjs-LICENSE.txt and paper/build/THIRD_PARTY.txt.

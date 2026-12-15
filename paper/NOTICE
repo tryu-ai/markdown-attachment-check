@@ -1,0 +1,16 @@
+Figure Text / 图像描述复查
+Copyright 2026 tryu-ai
+
+The original code, examples and documentation are offered under Apache-2.0.
+The two standalone HTML files include PDF.js 6.5.438 (Mozilla Foundation),
+built from the pdfjs-dist distribution. Its main and worker modules were
+bundled together with our reader, minified, compressed and embedded for local
+use. The PDF.js license is in build/PDFjs-LICENSE.txt. The upstream JavaScript
+header and notices for bundled components are in build/THIRD_PARTY.txt.
+These texts are also available in the code and licenses section of each page.
+
+The demo files are original test documents. A and B were generated from
+arch.pdf and steps.pdf by PDFBox 3.0.8 and pypdf 7.3.1
+respectively. C was generated from the same two cards using qpdf 12.4.3 with
+arch.pdf as primary input. PDFBox, qpdf,
+pypdf, the TeX distribution and the acmart document class are not bundled.

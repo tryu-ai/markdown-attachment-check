@@ -1,0 +1,80 @@
+[
+  {
+    "parts": [
+      "arch",
+      "steps"
+    ],
+    "primary": "arch",
+    "samePixels": [
+      true,
+      true
+    ],
+    "pageKeys": [
+      0,
+      0
+    ],
+    "structure": true,
+    "rootFigures": [
+      [
+        "/Figure",
+        "A bridge with one round arch crosses three lines of water."
+      ]
+    ]
+  },
+  {
+    "parts": [
+      "arch",
+      "steps"
+    ],
+    "primary": null,
+    "samePixels": [
+      true,
+      true
+    ],
+    "pageKeys": [
+      0,
+      0
+    ],
+    "structure": false,
+    "rootFigures": []
+  },
+  {
+    "parts": [
+      "steps",
+      "arch"
+    ],
+    "primary": "steps",
+    "samePixels": [
+      true,
+      true
+    ],
+    "pageKeys": [
+      0,
+      0
+    ],
+    "structure": true,
+    "rootFigures": [
+      [
+        "/Figure",
+        "Four steps rise to the right. An orange ball rests on the top step."
+      ]
+    ]
+  },
+  {
+    "parts": [
+      "steps",
+      "arch"
+    ],
+    "primary": null,
+    "samePixels": [
+      true,
+      true
+    ],
+    "pageKeys": [
+      0,
+      0
+    ],
+    "structure": false,
+    "rootFigures": []
+  }
+]

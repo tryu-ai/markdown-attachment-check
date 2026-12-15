@@ -4,6 +4,8 @@
 
 [打开中文版](https://tryu-ai.github.io/markdown-attachment-check/zh/) · [只查一个文件夹](https://tryu-ai.github.io/markdown-attachment-check/zh/#one) · [English](README.md) · [复算公开实验](study/)
 
+**要合并 PDF？** [试试这两张卡](https://tryu-ai.github.io/markdown-attachment-check/paper/zh/#merge)，看看台阶会不会也被描述成拱桥。[图像描述复查](paper/README.zh.md)可以在本地对照 PDF 原件、合并结果和 LaTeX 源稿。
+
 [![文件都叫 cover.svg，左边是灯塔，右边是桥。](preview-zh.png)](https://tryu-ai.github.io/markdown-attachment-check/zh/)
 
 把两篇笔记里的图片路径互换，文件夹里的图片依然齐全，断链检查也能通过。这个工具会**按引用位置对比附件内容**，如果发生变化，继续在新目录里找与原件内容相同的副本。

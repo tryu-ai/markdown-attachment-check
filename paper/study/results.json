@@ -1,0 +1,408 @@
+{
+  "runs": [
+    {
+      "engine": "lualatex",
+      "engineVersion": "This is LuaHBTeX, Version 1.24.0 (TeX Live 2026/Homebrew)",
+      "acmart": "2.16",
+      "classSHA256": "6895475b24fe526c12831f5cc1d16f37218ce5d65161f811dde4bce8dc4551b9"
+    },
+    {
+      "engine": "pdflatex",
+      "engineVersion": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026/Homebrew)",
+      "acmart": "2.16",
+      "classSHA256": "6895475b24fe526c12831f5cc1d16f37218ce5d65161f811dde4bce8dc4551b9"
+    },
+    {
+      "engine": "lualatex",
+      "engineVersion": "This is LuaHBTeX, Version 1.24.0 (TeX Live 2026/Homebrew)",
+      "acmart": "2.22",
+      "classSHA256": "240f8f02aeda394e2912b75751d0cbb671f59159001fc09d6bef682093df4f1b"
+    },
+    {
+      "engine": "pdflatex",
+      "engineVersion": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026/Homebrew)",
+      "acmart": "2.22",
+      "classSHA256": "240f8f02aeda394e2912b75751d0cbb671f59159001fc09d6bef682093df4f1b"
+    }
+  ],
+  "cases": [
+    {
+      "element": "figure",
+      "variant": "omitted",
+      "input": "29b9f832858d65cebc335f8f94fc14c0390ebfe70a54a47d5acd3cdefa724cae",
+      "itemWarning": 1,
+      "documentWarning": 1
+    },
+    {
+      "element": "figure",
+      "variant": "empty",
+      "input": "5dc5c778eaab2a202d6145571d974295aa624d166a236ccb012e6e2fa9467ab2",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure",
+      "variant": "spaces",
+      "input": "70b0fbcbafff79d88f3b75daac9da02a4d67c58f067c9dc5415bb8e9ca30214e",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure",
+      "variant": "comment",
+      "input": "a2c65bbb19ec3352c665b2039b584ab198a769fb84420a604ee1789433e4d314",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure",
+      "variant": "short-only",
+      "input": "4458ba48ddf90b5a1148384cc3192642ccb114016fa75916c37cc85eb4034629",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure",
+      "variant": "todo",
+      "input": "69afa6121de6170b670dcf00b0fbf39ac81d37346a6fd8f9d29f9df4f88177a7",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure",
+      "variant": "caption",
+      "input": "b0045561a39870e87a7d6d6359184ae92434d66d2c6d6e4c9d67070f46caca5b",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure",
+      "variant": "description",
+      "input": "5239963d1d02a54a02781d4131b7c049e42fe7f549e6abf365a916ad79b8a53f",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure",
+      "variant": "both",
+      "input": "a5a3f11d7175df36b29f60d95771ca476c53c2b5800c0435c3156e67ef8a5155",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure*",
+      "variant": "omitted",
+      "input": "80d1c4d937f9adf5e9305258d41ae48e1391b14f30eafaa355a596bbe350f739",
+      "itemWarning": 1,
+      "documentWarning": 1
+    },
+    {
+      "element": "figure*",
+      "variant": "empty",
+      "input": "0d7a6cda0456656d4dbc170e0cf13eb135aa9d1fe0f347de85833939a041b0c8",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure*",
+      "variant": "spaces",
+      "input": "92ad0af39884498fce95923a8d2b3ede641bf25785e4106279976eba4fcb2b7e",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure*",
+      "variant": "comment",
+      "input": "8abef0892a0e22c7a5e89a05d9a031d5983669d155dbcf2d4afd1d9c66fe6b6a",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure*",
+      "variant": "short-only",
+      "input": "5c56cd1d463fc579c57dd365d5c6befdb0f499566b8d337f9df224b84a43030c",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure*",
+      "variant": "todo",
+      "input": "d86cf92685f9d250f8d3d3197f00d14f00f95c56887ffb1a2937648aa12b7eb9",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure*",
+      "variant": "caption",
+      "input": "1967067028d0a96a15b3f876ad068dfea01386c048de7120bdf47b5083634767",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure*",
+      "variant": "description",
+      "input": "1b140673f8dcc23e0a29e647206a42cd477ab680334c1d319a518a03739e18c1",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "figure*",
+      "variant": "both",
+      "input": "df516f3f31196d894cd968727f39e7047070ffb9b6d19da9a1513d1b85b486ec",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "teaserfigure",
+      "variant": "omitted",
+      "input": "a11b4938573a1dc7d8467dc3b04a03f4ff4a3c9d516035ee36166f23d5b4c08c",
+      "itemWarning": 1,
+      "documentWarning": 1
+    },
+    {
+      "element": "teaserfigure",
+      "variant": "empty",
+      "input": "5706a68deb94e24f52a82ea1d533752eb42fedd9494fffeb4e3494161838d66b",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "teaserfigure",
+      "variant": "spaces",
+      "input": "514d3ea7804299d9b8697d55025065dbe43f7f5fd3fa98cb42dcb876fac6cf16",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "teaserfigure",
+      "variant": "comment",
+      "input": "044a831c1954583fbb71f00db41aa993235546e72aa0018f1a9a3b96b70a2c72",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "teaserfigure",
+      "variant": "short-only",
+      "input": "40688622ff6277f835f22626d9439c567294d6d97235084a09c8dd1371c69d43",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "teaserfigure",
+      "variant": "todo",
+      "input": "10670bd0a42422a500d089e392e783df5bbdc9ae5b22b1926bf903caeaac415b",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "teaserfigure",
+      "variant": "caption",
+      "input": "f2d57fafb274e7113337a9e7ef10d6808a09974b509da741e9e1a8a442fac2fa",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "teaserfigure",
+      "variant": "description",
+      "input": "03cc8a8723bf0c908b0a4151e59f622dc3134b08991d6421fccd219cd706ac2b",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "teaserfigure",
+      "variant": "both",
+      "input": "c85e1c49ec7fa221877a84f7e013bb70dc293ddbd053dc66b437ba970de19025",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "appendix",
+      "variant": "omitted",
+      "input": "e42054222e42cdf920505ac4e834d17899e963374b7b0dc170d2cf2921d98360",
+      "itemWarning": 1,
+      "documentWarning": 1
+    },
+    {
+      "element": "appendix",
+      "variant": "empty",
+      "input": "cdae2602282248b6ba97c216d1cb221df277137af20d37cca0a1cec02cc308af",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "appendix",
+      "variant": "spaces",
+      "input": "d118e09b76d1e6ebe4982c5ad25299a7f4aa14273b429cc1b9d833c532d704c2",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "appendix",
+      "variant": "comment",
+      "input": "0a6fc5a7b8e456ca3d95b2147e6c41f0ad165bd42249fdba5d705336f8083dda",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "appendix",
+      "variant": "short-only",
+      "input": "d312e51da1ce10bfa68fa96b9943ea3cdab698abb332ed34da0d35ccce3c4532",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "appendix",
+      "variant": "todo",
+      "input": "6ecfe0f1072356976e92b77da4bdf051231e867164873d3f517a576824de8f7e",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "appendix",
+      "variant": "caption",
+      "input": "cc9242369b33b661673fe0e2847a88885697366fd5ad38b998d9a36741d5f845",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "appendix",
+      "variant": "description",
+      "input": "24c9420423913b95aef19a6b061cf447be43139d2b84e40419f53cb90cf08236",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "appendix",
+      "variant": "both",
+      "input": "6eb73dd8d4a74a9c308d0a8a74aa7eff3a44cbc1f636e2299defc042565136d3",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table",
+      "variant": "omitted",
+      "input": "39451cd0901dd02c2f9734ce3711c8950d2e3e91181a7455b4660e6f23611378",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table",
+      "variant": "empty",
+      "input": "40858c4e6eb9d6313a646f4551a9c3451b9bd4c70604743d376c80b11296be59",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table",
+      "variant": "spaces",
+      "input": "e001d1e2a2baf1e5de6190f667fef5d5b6361c60b829d60e9b86be52ad48db05",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table",
+      "variant": "comment",
+      "input": "031337d1a1a7e78cd2d02b4f0d925bdf34c4234764767249f8aa1b0a9f9b9aaa",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table",
+      "variant": "short-only",
+      "input": "1326efe3ee24c94675a61384c076563439ea163e94bf6bc4e22c0778bf7289ea",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table",
+      "variant": "todo",
+      "input": "2245cf79b11d5746d056772053907fe46d6e2bb480e9c7ae40eda628db3f8d8c",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table",
+      "variant": "caption",
+      "input": "ad1457e6130dfbb155dd9f519c606a203212ea3035c1713e1accfb1f9e7f8fad",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table",
+      "variant": "description",
+      "input": "9972c6f6b1febbf07ded0ffe8df7414a71dca65888b07111647822ff91f0382c",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table",
+      "variant": "both",
+      "input": "27361d1ac33cf2a054dfbc6d7cce8792f8a25293b148e1612210e9dceac62b98",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table*",
+      "variant": "omitted",
+      "input": "69749610dbcae96ade365ee861b2a1eb94069801abc5389b9001f71fae93dcbe",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table*",
+      "variant": "empty",
+      "input": "f5d489a5909c57015ee1cf0d3266c2ec1cfd5eb3268c27be1e638bdd7fc853c5",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table*",
+      "variant": "spaces",
+      "input": "38983f708fa0adf6346bdcc5d642e30c39c8e0cd9548cecf836002f025e8ea3c",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table*",
+      "variant": "comment",
+      "input": "8c25083272f25792e61b593b85a2fef615963048f0780e8c487f9228a5df8e1b",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table*",
+      "variant": "short-only",
+      "input": "ef5b1414a43dde364a487598f3a1a8123c8aa6d082295f3f41d9b7593c62da67",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table*",
+      "variant": "todo",
+      "input": "46e3080442dd7f67fef8f1672109ee6bd86c5cb17838d7f7e20e417c0e60c01c",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table*",
+      "variant": "caption",
+      "input": "f359676c5a44850159eda52a3fa04e89640dcf59a03aa6b62236d5565f182ec7",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table*",
+      "variant": "description",
+      "input": "856413d9de4eb629039d4c9b3f15103199ab8e102942df33116c133c3a3ccf31",
+      "itemWarning": 0,
+      "documentWarning": 0
+    },
+    {
+      "element": "table*",
+      "variant": "both",
+      "input": "81d091393048c9f627ab663d0cddc99c07cb3f2b6c1117cc4e17b4a873eaf7d3",
+      "itemWarning": 0,
+      "documentWarning": 0
+    }
+  ]
+}
