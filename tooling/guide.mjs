@@ -41,6 +41,7 @@ export function guide(zh) {
    <p class="tutorial"><a href="index.html" download="${zh ? "still-attached-zh" : "still-attached"}.html">${t("Save this checker offline ↓", "保存离线检查页 ↓")}</a> · <a id="sampleZip" href="data:application/zip;base64,__EXAMPLE__" download="still-attached-example.zip">${t("Sample ZIP ↓", "示例压缩包 ↓")}</a></p>
   </div>
   <div>
+   <p class="tutorial">${link("https://tryu-ai.github.io/markdown-attachment-check/bookmarks/" + (zh ? "zh/" : ""), t("Changing browsers? Bring over only the missing bookmarks ↗", "换浏览器？找出并补回漏掉的书签 ↗"))}</p>
    <p class="tutorial">${link("https://tryu-ai.github.io/markdown-attachment-check/split/" + (zh ? "zh/" : ""), t("Splitting a PDF? Check what each page carries ↗", "拆分 PDF 后，每一页带走了哪些附件？本地核对 ↗"))}</p>
    <p class="tutorial">${link("https://tryu-ai.github.io/markdown-attachment-check/paper/" + (zh ? "zh/" : "") + "#merge", t("Merging PDFs? Test whether figure descriptions survive ↗", "合并 PDF 后，图像描述还在吗？用两张卡试试 ↗"))}</p>
    ${faq(

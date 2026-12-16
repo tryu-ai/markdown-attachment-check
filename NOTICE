@@ -17,3 +17,6 @@ paper/build/PDFjs-LICENSE.txt and paper/build/THIRD_PARTY.txt.
 
 The attachment inventory in split/ also uses the bundled PDF.js reader.
 See split/NOTICE and the same licenses under paper/build/.
+
+Bring the Rest in bookmarks/ compares two link lists. See bookmarks/NOTICE
+and bookmarks/study/README.md for the synthetic Firefox examples.

@@ -1,0 +1,1873 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qr6AKsTqzbnwz48eLRglOmPO71uoLlSWY+6wMc4d7/E='; style-src 'unsafe-inline'; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Bring the Rest · Compare bookmarks and recover only the gaps</title>
+<meta name="description" content="Compare your original list with the bookmarks saved by another browser. Restore only missing links and copies. Bookmarks HTML, Markdown and URL lists. Works offline.">
+<link rel="canonical" href="https://tryu-ai.github.io/markdown-attachment-check/bookmarks/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/markdown-attachment-check/bookmarks/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tryu-ai.github.io/markdown-attachment-check/bookmarks/zh/">
+<meta property="og:title" content="Bring the Rest · Compare bookmarks and recover only the gaps">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Compare your original list with the bookmarks saved by another browser. Restore only missing links and copies. Bookmarks HTML, Markdown and URL lists. Works offline.">
+<meta property="og:url" content="https://tryu-ai.github.io/markdown-attachment-check/bookmarks/">
+<meta property="og:image" content="https://tryu-ai.github.io/markdown-attachment-check/bookmarks/cover.png">
+<meta property="og:image:alt" content="Both lists have eight bookmarks. Two original entries are missing.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cpath fill='%23ffb747' d='M2 8H21V33L11 27L2 33Z'/%3E%3Cpath fill='%232e469c' d='M9 1H28V26L18 20L9 26Z'/%3E%3C/svg%3E">
+<style>/* SPDX-License-Identifier: Apache-2.0 */
+:root {
+  --ink: #171f37;
+  --dim: #505a6e;
+  --paper: #fff;
+  --blue: #263e90;
+  --line: #d3d9e5;
+  --bg: #f7f7f5;
+  --amber: #ffbe55;
+  --red: #903114;
+  --mono: ui-monospace, "SFMono-Regular", "Liberation Mono", monospace;
+  font-family: "Avenir Next", "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.56;
+  color: var(--ink);
+  background: var(--bg);
+  scroll-padding-top: 24px;
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+pre {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+a,
+.link {
+  color: var(--blue);
+  text-underline-offset: 4px;
+}
+a:hover,
+.link:hover {
+  text-decoration: underline;
+}
+button {
+  appearance: none;
+  border: none;
+  font: inherit;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+input {
+  font: inherit;
+  accent-color: var(--blue);
+}
+:focus-visible {
+  outline: 3px solid #1d77db;
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  left: -10000px;
+}
+.skip:focus {
+  left: 16px;
+  top: 22px;
+  background: white;
+}
+.wrap {
+  width: min(100% - 70px, 1090px);
+  margin-inline: auto;
+}
+header,
+.word,
+nav,
+.row,
+.actions,
+.stamp,
+.ribbon,
+.storyActions,
+.btn,
+.switch,
+.drop,
+.entry,
+.name,
+#selection,
+.filters,
+.pagination,
+.cap,
+#partial label,
+.again {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header,
+.row,
+.stamp,
+.ribbon,
+.storyActions {
+  justify-content: space-between;
+}
+header {
+  height: 76px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 580;
+}
+header a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.word {
+  font-size: 21px;
+  font-weight: 820;
+  letter-spacing: -0.048em;
+  gap: 10px;
+}
+nav {
+  color: var(--dim);
+  font-size: 14px;
+  gap: 29px;
+}
+nav button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+nav a:last-child {
+  border: 1px solid #c4ccda;
+  border-radius: 24px;
+  padding: 4px 14px;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.19;
+  text-wrap: balance;
+}
+h1 {
+  margin: 15px 0;
+  font-size: clamp(36px, 4.6vw, 59px);
+  letter-spacing: -0.059em;
+  font-weight: 790;
+  line-height: 1.13;
+}
+h1 em {
+  font-style: normal;
+  color: var(--blue);
+}
+h2 {
+  font-size: clamp(23px, 2.5vw, 33px);
+  letter-spacing: -0.039em;
+}
+h3 {
+  font-size: 18px;
+  letter-spacing: -0.023em;
+}
+html:lang(zh) h1 {
+  font-size: clamp(34px, 4.1vw, 53px);
+  letter-spacing: -0.047em;
+  line-height: 1.22;
+}
+.cap {
+  font: 650 13px/1.6 var(--mono);
+  color: var(--blue);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  gap: 9px;
+}
+.cap i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #237763;
+  box-shadow: 0 0 0 4px #d2ece3;
+  margin: 0 5px;
+}
+.lead {
+  display: grid;
+  align-items: center;
+  gap: clamp(22px, 4vw, 55px);
+  grid-template-columns: 1.14fr 1fr;
+  padding: 47px 0;
+}
+.leadText > p:not(.cap) {
+  font-size: 18px;
+  line-height: 1.65;
+  max-width: 535px;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+.actions {
+  flex-wrap: wrap;
+}
+.leadText .actions {
+  margin-top: 23px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #a9b6d0;
+  gap: 7px;
+  background: white;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 10px 17px;
+  font-weight: 670;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--blue);
+  text-decoration: none;
+}
+.btn.primary {
+  color: #fff;
+  border-color: var(--blue);
+  background: var(--blue);
+}
+.btn:hover:not(:disabled) {
+  background: #ecf1ff;
+  text-decoration: none;
+}
+.btn.primary:hover:not(:disabled) {
+  background: #192b69;
+}
+.postcard {
+  border-radius: 20px;
+  background: #202f64;
+  color: white;
+  padding: 22px 26px 23px;
+  box-shadow: 0 9px 25px -13px #14255755;
+}
+.stamp {
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #7f8bab;
+  margin-bottom: 13px;
+  color: #e6ebff;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 635;
+}
+#stamp {
+  background: #ffce81;
+  color: #402700;
+  border-radius: 18px;
+  padding: 3px 13px;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.done #stamp {
+  background: #a8efd8;
+  color: #154638;
+}
+.ribbon {
+  margin-bottom: 6px;
+  color: #e5ebff;
+  font-size: 14px;
+}
+.ribbon strong {
+  font-family: var(--mono);
+  font-size: 17px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+}
+.tiles i {
+  display: flex;
+  height: 46px;
+  align-items: flex-start;
+  justify-content: center;
+  background: #d0dcff;
+  color: #172e62;
+  font: 700 16px var(--mono);
+  padding-top: 9px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);
+  border-radius: 4px 4px 0 0;
+}
+.tiles .missing {
+  background: var(--amber);
+  color: #382500;
+}
+.tiles .extra {
+  color: #f3f7ff;
+  background: repeating-linear-gradient(125deg, #526496, #526496 3px, #455887 3px, #455887 6px);
+}
+.tiles .found {
+  background: #9ce7cc;
+  color: #134c38;
+}
+.done #toTiles {
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+}
+.done #fromTiles .missing {
+  background: #9ce7cc;
+  color: #134c38;
+}
+#fromTiles {
+  margin-bottom: 13px;
+}
+#illustration {
+  font-size: 15px;
+  line-height: 1.4;
+  color: white;
+  margin: 13px 0 16px;
+  min-height: 2.8em;
+}
+.storyActions button,
+.storyActions a {
+  font-size: 14px;
+  color: white;
+  font-weight: 650;
+}
+.storyActions button {
+  border-radius: 9px;
+  background: white;
+  color: #1b336b;
+  padding: 8px 15px;
+}
+.storyActions button:hover {
+  background: #e3edff;
+}
+.storyActions :focus-visible {
+  outline-color: var(--amber);
+}
+.paper {
+  padding: 26px 29px 12px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 6px 15px -17px #15204a50;
+}
+.switch {
+  gap: 4px;
+  background: #eef0f7;
+  border-radius: 10px;
+  padding: 4px;
+}
+.switch button,
+.filters button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 660;
+  color: var(--dim);
+}
+.switch button[aria-pressed="true"] {
+  background: white;
+  color: var(--blue);
+  box-shadow: 0 1px 5px #1b25451c;
+}
+.guide {
+  color: var(--dim);
+  margin: 10px 0 16px;
+}
+.picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.picks.single {
+  grid-template-columns: 1fr;
+}
+.drop {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  background: #f6f8ff;
+  border: 1px dashed #8399c7;
+  min-height: 112px;
+  border-radius: 13px;
+  padding: 18px;
+}
+.letter {
+  font: 760 18px var(--mono);
+  color: var(--blue);
+  background: #dbe5ff;
+  align-self: center;
+  display: inline-flex;
+  width: 36px;
+  height: 45px;
+  padding-top: 9px;
+  justify-content: center;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  border-radius: 3px;
+}
+.drop h3 {
+  font-size: 17px;
+}
+.drop p,
+.notes,
+.help,
+.sub,
+.scope p,
+footer {
+  color: var(--dim);
+}
+.drop p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+.drop .btn {
+  font-size: 14px;
+  padding: 8px 13px;
+  min-height: 40px;
+}
+.drop.chosen {
+  border: 1px solid #7890bf;
+  background: #f3f8ff;
+}
+.drop.drag {
+  border: 2px solid var(--blue);
+  background: #e4ebff;
+}
+.notes {
+  font-size: 14px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+.link {
+  font-size: 14px;
+  font-weight: 640;
+}
+#fail,
+#partial {
+  background: #fff0dc;
+  color: #692d12;
+  border-radius: 10px;
+  padding: 13px 18px;
+  margin-top: 13px;
+}
+#partial p,
+#partial label {
+  margin-top: 8px;
+}
+#partial label {
+  font-weight: 570;
+}
+#loading:not(:empty),
+#downloadStatus:not(:empty) {
+  margin-bottom: 14px;
+  color: var(--blue);
+  font-weight: 600;
+}
+details {
+  border-top: 1px solid var(--line);
+}
+summary {
+  font-weight: 640;
+  cursor: pointer;
+  padding: 13px 0;
+  color: var(--ink);
+}
+details[open] {
+  padding-bottom: 19px;
+}
+details p + p,
+pre + p,
+p + pre {
+  margin-top: 10px;
+}
+.help summary {
+  font-size: 15px;
+}
+#report {
+  margin: 45px 0;
+}
+#kind {
+  margin-bottom: 6px;
+}
+#report h2 {
+  max-width: 720px;
+}
+.counts {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  display: flex;
+  margin: 24px 0 14px;
+  background: white;
+  overflow: hidden;
+}
+.counts > div {
+  min-width: 0;
+  flex: 1;
+  padding: 16px 21px;
+}
+.counts > div + div {
+  border-left: 1px solid var(--line);
+}
+.counts span {
+  font-size: 14px;
+  color: var(--dim);
+  font-weight: 580;
+}
+.counts b {
+  font-size: 34px;
+  letter-spacing: -0.04em;
+  display: block;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+.counts .loss {
+  background: #ffeed5;
+  color: #772d13;
+}
+.loss span {
+  color: inherit;
+}
+.filters {
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+}
+.filters button {
+  border-radius: 7px 7px 0 0;
+  padding: 10px 17px;
+  font-size: 15px;
+}
+.filters button[aria-pressed="true"] {
+  background: #e0e7fa;
+  color: #192e71;
+  box-shadow: inset 0 -3px 0 var(--blue);
+}
+.filters button:enabled:hover {
+  background: #eff3fb;
+}
+.listbar {
+  margin: 18px 0 12px;
+  font-size: 14px;
+  color: var(--dim);
+}
+#listcap {
+  margin-left: auto;
+  font-family: var(--mono);
+}
+#selection {
+  gap: 19px;
+}
+.cards {
+  display: grid;
+  gap: 11px;
+}
+.entry {
+  align-items: flex-start;
+  gap: 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 17px 19px;
+  background: white;
+}
+.entry input,
+#partial input {
+  width: 21px;
+  height: 21px;
+  margin: 2px 0 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+.name {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.name b {
+  font-size: 17px;
+}
+.badge {
+  border-radius: 5px;
+  padding: 2px 9px;
+  font-size: 13px;
+  letter-spacing: 0.003em;
+  background: #e5e9fa;
+  color: #212e69;
+  font-weight: 650;
+}
+.badge.missing {
+  color: #853312;
+  background: #fff0d4;
+}
+.badge.extra {
+  color: #4c4f69;
+  background: #eff0f3;
+}
+.badge.same {
+  color: #145740;
+  background: #e1f4ec;
+}
+.sub {
+  font-size: 14px;
+  margin-top: 3px;
+}
+.entry details {
+  border: none;
+  padding: 0;
+}
+.entry summary {
+  color: var(--blue);
+  padding: 4px 0 0;
+  font-size: 14px;
+  font-weight: 560;
+}
+.literal {
+  font: 14px/1.5 var(--mono);
+  background: #f2f4fa;
+  border-radius: 5px;
+  color: var(--ink);
+  padding: 9px 11px;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.pagination,
+.again {
+  justify-content: center;
+  margin: 17px 0;
+}
+.savePanel {
+  background: #e3eafa;
+  border-radius: 15px;
+  padding: 19px 22px;
+  margin: 17px 0;
+}
+.savePanel p {
+  font-size: 14px;
+  margin-top: 5px;
+  color: #414f70;
+}
+.savePanel > p {
+  border-top: 1px solid #bfcae1;
+  padding-top: 12px;
+  margin-top: 15px;
+}
+.savePanel .btn {
+  flex: none;
+}
+.secondary {
+  gap: 20px;
+}
+.scope {
+  margin: 55px 0 44px;
+  max-width: 900px;
+}
+.scope h2 {
+  margin-bottom: 17px;
+}
+.scope summary {
+  padding-block: 16px;
+}
+.scope details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+pre {
+  font: 14px/1.6 var(--mono);
+  background: white;
+  border-radius: 8px;
+  padding: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+footer {
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  padding: 18px 0 35px;
+}
+footer details {
+  margin-top: 14px;
+}
+footer pre {
+  font-size: 12px;
+}
+@media (max-width: 960px) {
+  .wrap {
+    width: calc(100% - 44px);
+  }
+  .lead {
+    padding: 36px 0;
+    gap: 26px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .leadText > p:not(.cap) {
+    font-size: 16px;
+  }
+  .lead .actions {
+    gap: 10px;
+  }
+  .btn {
+    font-size: 14px;
+    padding-inline: 13px;
+  }
+  .postcard {
+    padding: 18px 20px;
+  }
+  .tiles {
+    gap: 5px;
+  }
+  .drop {
+    align-items: start;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+  }
+  .letter {
+    align-self: start;
+    grid-row: span 2;
+  }
+  .drop .btn {
+    justify-self: start;
+    align-self: end;
+  }
+  .counts > div {
+    padding: 15px;
+  }
+}
+@media (max-width: 765px) {
+  .wrap {
+    max-width: 605px;
+    width: calc(100% - 34px);
+  }
+  header {
+    height: 65px;
+  }
+  .word {
+    font-size: 18px;
+    gap: 8px;
+  }
+  nav {
+    gap: 15px;
+    font-size: 14px;
+  }
+  .lead {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 29px 0;
+  }
+  h1 {
+    font-size: clamp(36px, 8.9vw, 52px);
+    margin: 10px 0 14px;
+  }
+  html:lang(zh) h1 {
+    font-size: clamp(30px, 8.2vw, 44px);
+  }
+  .leadText .actions {
+    margin-top: 18px;
+  }
+  .wrapSmall {
+    flex-wrap: wrap;
+  }
+  .paper {
+    padding: 17px 18px 9px;
+  }
+  .picks {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .drop {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    min-height: 96px;
+    padding: 14px;
+  }
+  .drop .letter {
+    align-self: center;
+    grid-row: auto;
+  }
+  .drop .btn {
+    align-self: center;
+  }
+  .counts span {
+    font-size: 13px;
+  }
+  .counts b {
+    font-size: 25px;
+  }
+  .counts > div {
+    padding: 12px 10px;
+  }
+  .filters {
+    gap: 5px;
+  }
+  .filters button {
+    font-size: 14px;
+    padding: 9px 13px;
+  }
+  #report {
+    margin: 31px 0;
+  }
+}
+@media (max-width: 540px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+  nav a:first-of-type {
+    display: none;
+  }
+  nav a:last-child {
+    padding: 3px 9px;
+  }
+  .word svg {
+    width: 25px;
+  }
+  .word {
+    gap: 5px;
+    font-size: 17px;
+  }
+  .leadText .btn {
+    padding: 10px 12px;
+  }
+  .actions,
+  .secondary {
+    gap: 10px;
+  }
+  .postcard {
+    border-radius: 15px;
+    padding: 16px 17px;
+  }
+  .stamp {
+    margin-bottom: 9px;
+    padding-bottom: 10px;
+  }
+  #illustration {
+    font-size: 14px;
+    margin: 10px 0;
+    min-height: 2.8em;
+  }
+  .tiles i {
+    height: 39px;
+    font-size: 14px;
+  }
+  #fromTiles {
+    margin-bottom: 7px;
+  }
+  .storyActions button {
+    padding: 7px 11px;
+  }
+  .guide {
+    font-size: 15px;
+  }
+  .paper {
+    padding: 16px 13px 6px;
+  }
+  .switch {
+    width: 100%;
+  }
+  .switch button {
+    flex: 1;
+    padding-inline: 7px;
+  }
+  .drop {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 11px;
+    gap: 7px 11px;
+  }
+  .drop .letter {
+    align-self: start;
+    grid-row: span 2;
+    width: 29px;
+    height: 39px;
+    font-size: 16px;
+  }
+  .drop .btn {
+    font-size: 14px;
+    justify-self: stretch;
+  }
+  .notes {
+    font-size: 13px;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .help summary {
+    font-size: 14px;
+  }
+  .counts {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin: 17px 0 12px;
+  }
+  .counts > div {
+    grid-column: span 3;
+  }
+  .counts > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+    grid-column: span 2;
+  }
+  .counts > div:nth-child(3) {
+    border-left: 0;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    border: none;
+    padding-top: 0;
+  }
+  .filters button {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 8px;
+  }
+  .entry {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+  .savePanel {
+    padding: 15px;
+  }
+  .savePanel .btn {
+    width: 100%;
+  }
+  #partial {
+    font-size: 14px;
+    padding: 14px;
+  }
+  #partial label {
+    align-items: start;
+  }
+  .scope {
+    margin: 40px 0;
+  }
+}
+@media (max-width: 364px) {
+  .wrap {
+    width: calc(100% - 20px);
+  }
+  .word {
+    font-size: 15px;
+  }
+  nav {
+    gap: 7px;
+    font-size: 12px;
+  }
+  h1 {
+    font-size: 33px;
+  }
+  html:lang(zh) h1 {
+    font-size: 28px;
+  }
+  .tiles i {
+    font-size: 12px;
+  }
+  .leadText .btn {
+    padding: 8px;
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#files">Skip to files</a>
+<header class="wrap">
+ <a href="https://tryu-ai.github.io/markdown-attachment-check/" class="word"><svg aria-hidden="true" width="30" height="34" viewBox="0 0 30 34"><path fill="#ffb747" d="M2 8H21V33L11 27L2 33Z"/><path fill="#2e469c" d="M9 1H28V26L18 20L9 26Z"/></svg>Bring the Rest</a>
+ <nav aria-label="Navigation"><button id="offline">Save offline</button><a href="https://github.com/tryu-ai/markdown-attachment-check/tree/main/bookmarks">GitHub ↗</a><a lang="zh-Hans" href="https://tryu-ai.github.io/markdown-attachment-check/bookmarks/zh/">中文</a></nav>
+</header>
+<main class="wrap">
+ <section class="lead">
+  <div class="leadText">
+   <p class="cap"><i aria-hidden="true"></i>Local bookmark check</p>
+   <h1>Eight in. Eight out.<br><em>Two missing.</em></h1>
+   <p>Compare your original list with an export from the new browser. Find missing links and lost copies, then bring over just those entries.</p>
+   <div class="actions">
+    <a class="btn primary" id="start" href="#files">Check my bookmarks ↓</a>
+    <a class="btn" id="convert" href="#files">Convert a list</a>
+   </div>
+  </div>
+  <div class="postcard" id="story" aria-label="Invented example" role="group">
+    <div class="stamp"><span>Demo · Weekend trip</span><span id="stamp">2 missing</span></div>
+    <div class="ribbon"><b>Original</b><strong>08</strong></div>
+    <div class="tiles" id="fromTiles" aria-hidden="true"></div>
+    <div class="ribbon"><b id="targetLabel">New browser</b><strong id="toCount">08</strong></div>
+    <div class="tiles" id="toTiles" aria-hidden="true"></div>
+    <p id="illustration" role="status">03 and 04 are gone. Two new links keep the count at eight.</p>
+    <div class="storyActions"><button id="repairDemo" aria-pressed="false">Try adding the two</button><a href="#report" id="demo">See the list ↓</a></div>
+  </div>
+ </section>
+ <noscript>Enable JavaScript or download the CLI from GitHub.</noscript>
+ <section id="files" class="paper" aria-labelledby="filetitle">
+   <div class="row wrapSmall"><h2 id="filetitle">Your bookmarks</h2>
+    <div class="switch" role="group" aria-label="Task">
+     <button id="both" aria-pressed="true">Compare two</button>
+     <button id="single" aria-pressed="false">Convert one</button>
+    </div>
+   </div>
+   <p class="guide" id="hint">Export the original list, then export bookmarks HTML from the destination browser. Choose both to compare locally.</p>
+   <div class="picks" id="inputs">
+    <div class="drop" id="sideA">
+     <span class="letter" aria-hidden="true">A</span>
+     <div><h3>Original list</h3>
+      <p id="infoA">Bookmarks HTML, Markdown or web links</p></div>
+     <input type="file" id="a" accept=".html,.htm,.md,.markdown,.txt" hidden>
+     <button class="btn" id="getA" aria-label="Choose original list">Choose file</button>
+    </div>
+    <div class="drop" id="sideB">
+     <span class="letter" aria-hidden="true">B</span>
+     <div><h3>Destination export</h3>
+     <p id="infoB">Bookmarks HTML or another list</p></div>
+     <input type="file" id="b" accept=".html,.htm,.md,.markdown,.txt" hidden>
+     <button class="btn" id="getB" aria-label="Choose destination list">Choose file</button>
+    </div>
+   </div>
+   <div class="row notes">
+    <span>HTTP &amp; HTTPS · Up to 32 MiB and 50,000 entries each</span>
+    <button class="link" id="clear" hidden>Clear both files</button>
+   </div>
+   <p id="loading" role="status"></p><p id="fail" role="alert" hidden></p>
+   <details class="help"><summary>Export from Arc, Chrome or Firefox</summary>
+     <p><b>Arc</b> · Follow the <a href="https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc">official instructions ↗</a> to save Arc Data Export.md. Try Convert one, review the preview and check the skipped lines. Save Easels separately.</p>
+     <p><b>Chrome</b> · <a href="https://support.google.com/chrome/answer/96816">Open Bookmark Manager and choose Export bookmarks from its menu ↗</a></p>
+     <p><b>Firefox</b> · <a href="https://support.mozilla.org/en-US/kb/export-firefox-bookmarks-to-backup-or-transfer">Open Manage Bookmarks, then Import and Backup, then Export Bookmarks to HTML ↗</a></p>
+     <p>Use ordinary files you export yourself. Keep browser profiles, account data and backup databases separate. Switch to Compare two to recheck the destination export.</p>
+   </details>
+ </section>
+ <section id="report" aria-labelledby="result" tabindex="-1">
+   <div class="row wrapSmall"><div><p id="kind" class="cap"></p><h2 id="result"></h2></div>
+    <button class="btn" id="numbers">Save counts only</button>
+   </div>
+   <div class="counts" id="counts"></div>
+   <div id="partial" hidden><h3>Some lines were skipped</h3>
+    <p id="skipcounts"></p><p id="lines"></p>
+    <label><input id="okPartial" type="checkbox">I reviewed these lines and want to export the selected readable entries.</label>
+   </div>
+   <p class="guide" id="explain"></p>
+   <div id="filters" class="filters" role="group" aria-label="View entries">
+    <button data-tab="missing"></button><button data-tab="extra"></button>
+    <button data-tab="changed"></button><button data-tab="same"></button>
+   </div>
+   <div class="row listbar">
+    <div id="selection"><button id="selectAll" class="link">Select all</button><button id="selectNone" class="link">Select none</button></div>
+    <span id="listcap"></span>
+   </div>
+   <div class="cards" id="cards"></div>
+   <div class="pagination" id="pages"><button class="btn" id="prev">Previous</button><span id="page"></span><button class="btn" id="next">Next</button></div>
+   <div class="savePanel" id="savePanel">
+    <div class="row wrapSmall"><div><h3 id="saveTitle"></h3><p id="saving"></p></div>
+      <button class="btn primary" id="save"></button></div>
+    <p>Includes selected URLs, titles and folders. Keep it private. Use the browser’s bookmark import command, keep the original and export B again to recheck.</p>
+   </div>
+   <p id="downloadStatus" role="status"></p>
+   <div class="actions secondary"><button class="link" id="demoA">↓ Sample A · Markdown</button><button class="link" id="demoB">↓ Sample B · HTML</button></div>
+ </section>
+ <div id="waiting" class="again" hidden><button id="reset" class="link">Clear and show the demo</button></div>
+ <section class="scope">
+   <h2>What gets checked?</h2>
+   <details><summary>What if I saved a link three times?</summary>
+    <p>Each copy matches once. First reserve identical address, folder path and title. Then prefer the same folder, then the same title, then file order. Shortages count as missing. A browser adding a wrapper folder can flag many paths as changed.</p>
+    <p>Pre-existing bookmarks in the destination also count. This checks what is present now. It cannot tell who imported it or whether the page still works.</p>
+   </details>
+   <details><summary>What about Unicode, queries and page anchors?</summary>
+    <p>Pairs by browser URL serialization. It can normalize hostname case, default ports, dot segments and Unicode. Changed spellings appear separately. Queries, parameter order, tracking tags, fragments and the difference between /doc and /doc/ stay significant. The server may treat some addresses as equivalent.</p>
+   </details>
+   <details><summary>Supported files and limits</summary>
+    <p>Use UTF-8. Common Netscape bookmarks HTML with one anchor or folder heading per line, or a plain URL, angle-bracket URL or simple Markdown link per line with optional bullets. Headings with one to six # signs set folders. A missing title becomes the hostname.</p>
+    <pre># Travel
+## Weekend
+- [Map](https://example.org/map?day=2)
+- https://example.net/guide#city</pre>
+    <p>Indentation does not create folders. Complex Markdown, non-web addresses, URLs with sign-in details, icons, tags, empty folders and browsing history are outside recovery. Check skipped lines and the final file. Arc support is based on the documented format and synthetic examples. No real Arc account was tested.</p>
+   </details>
+   <details><summary>Tests, privacy and source</summary>
+    <p>Eight synthetic pairs ran through new desktop Firefox profiles. Four deliberately had equal counts and missing entries. For 19 of the 34 gaps, another copy of the link remained. Combining the arrivals with 34 selected additions covered the originals. Appending all 168 originals also worked, with 134 more copies. Manual import behavior can differ. <a href="https://github.com/tryu-ai/markdown-attachment-check/tree/main/bookmarks/study/">Reproduce ↗</a></p>
+    <p>Files stay on this page. Bookmark destinations are never contacted. Loading the hosted page and following external links use the network. The offline copy contains only code, examples and licensing. Exported bookmarks may carry private query parameters. <a href="https://github.com/tryu-ai/markdown-attachment-check/tree/main/bookmarks">GitHub ↗</a></p>
+   </details>
+ </section>
+</main>
+<footer class="wrap">
+ <div class="row wrapSmall"><a href="https://tryu-ai.github.io/markdown-attachment-check/">← Compare note attachments</a><span>Bring the Rest · tryu-ai</span></div>
+ <details><summary>License · Apache-2.0</summary><pre>Bring the Rest · Still Attached?
+Copyright 2026 tryu-ai. Apache License 2.0.
+Original tool, fixtures and aggregate results. The links in the examples
+use reserved example domains. The round trip used a separate installation
+of Firefox. No browser binary, profile or actual user bookmarks are bundled.
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don&#x27;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</pre></details>
+</footer>
+<script>"use strict";
+const FIXTURE={"a":"# Studio\n\n## Field notes\n- [Bird map](https://example.org/map?day=2&trail=west)\n- [Snow](https://example.net/季节/冬#雪)\n- [Lens guide](https://example.com/kit#lens)\n\n## Workshop\n- [Shared map](https://example.org/map?day=2&trail=west)\n- [Body guide](https://example.com/kit#body)\n- [Wood & glass](https://example.net/design(v2)/)\n\n# Off days\n- [Read later](https://example.net/reading)\n- [Next train](https://example.org/train?at=18:20)\n","b":"\u003c!DOCTYPE NETSCAPE-Bookmark-file-1>\n\u003cMETA HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=UTF-8\">\n\u003cTITLE>Bookmarks\u003c/TITLE>\n\u003cH1>Bookmarks\u003c/H1>\n\u003cDL>\u003cp>\n\u003cDT>\u003cH3>Studio\u003c/H3>\n\u003cDL>\u003cp>\n\u003cDT>\u003cH3>Field notes\u003c/H3>\n\u003cDL>\u003cp>\n\u003cDT>\u003cA HREF=\"https://example.org/map?day=2&amp;trail=west\">Bird map\u003c/A>\n\u003cDT>\u003cA HREF=\"https://example.net/季节/冬#雪\">Snow\u003c/A>\n\u003cDT>\u003cA HREF=\"https://example.com/kit\">Lens guide\u003c/A>\n\u003c/DL>\u003cp>\n\u003cDT>\u003cH3>Workshop\u003c/H3>\n\u003cDL>\u003cp>\n\u003cDT>\u003cA HREF=\"https://example.org/pack\">Checklist\u003c/A>\n\u003cDT>\u003cA HREF=\"https://example.com/kit#body\">Body guide\u003c/A>\n\u003cDT>\u003cA HREF=\"https://example.net/design(v2)/\">Design notes\u003c/A>\n\u003cDT>\u003cA HREF=\"https://example.net/reading\">Read later\u003c/A>\n\u003c/DL>\u003cp>\n\u003c/DL>\u003cp>\n\u003cDT>\u003cH3>Off days\u003c/H3>\n\u003cDL>\u003cp>\n\u003cDT>\u003cA HREF=\"https://example.org/train?at=18:20\">Next train\u003c/A>\n\u003c/DL>\u003cp>\n\u003c/DL>\u003cp>\n"}, WORKER="// SPDX-License-Identifier: Apache-2.0\n\"use strict\";\nconst BringTheRest = (() => {\n  const limits = {\n    bytes: 32 * 1024 * 1024,\n    lines: 240000,\n    links: 50000,\n    depth: 48,\n    path: 4096,\n    title: 4096,\n    url: 16384,\n    line: 3 * 1024 * 1024,\n  };\n  const fail = (kind, line = 0) => {\n    throw Object.assign(new Error(kind), { kind, line });\n  };\n  const controls = /[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f\\u202a-\\u202e\\u2066-\\u2069]/u;\n  const bytes = (value) => new TextEncoder().encode(value).length;\n  const entities = { amp: \"&\", lt: \"\u003c\", gt: \">\", apos: \"'\", quot: '\"', nbsp: \"\\u00a0\" };\n  function decode(s) {\n    return s.replace(/&(#x[0-9A-Fa-f]{1,7}|#[0-9]{1,8}|amp|lt|gt|quot|apos|nbsp);/gi, (raw, code) => {\n      if (code[0] !== \"#\") return entities[code.toLowerCase()] ?? raw;\n      const n = code[1].toLowerCase() === \"x\" ? parseInt(code.slice(2), 16) : Number(code.slice(1));\n      return n > 0 && n \u003c= 0x10ffff && !(n >= 0xd800 && n \u003c= 0xdfff)\n        ? String.fromCodePoint(n)\n        : \"\\ufffd\";\n    });\n  }\n  function escape(s) {\n    return s\n      .replace(/&/g, \"&amp;\")\n      .replace(/\u003c/g, \"&lt;\")\n      .replace(/>/g, \"&gt;\")\n      .replace(/\"/g, \"&quot;\")\n      .replace(/'/g, \"&#39;\");\n  }\n  function asWeb(text) {\n    const raw = text.trim();\n    if (\n      !raw ||\n      raw.length > limits.url ||\n      controls.test(raw) ||\n      raw.includes(\"\\ufffd\") ||\n      /[\\s\\\\\u003c>\"]/u.test(raw)\n    )\n      return { error: \"syntax\" };\n    if (!/^https?:\\/\\//i.test(raw)) return { error: \"scheme\" };\n    if (!/^https?:\\/\\/[^/?#]/i.test(raw) || /^https?:\\/\\/[^/?#]*@/i.test(raw))\n      return { error: \"private\" };\n    try {\n      const parsed = new URL(raw);\n      if (parsed.username || parsed.password || !parsed.hostname) return { error: \"private\" };\n      const key = parsed.href;\n      if (key.length > limits.url) return { error: \"syntax\" };\n      return { raw, key, host: parsed.hostname };\n    } catch {\n      return { error: \"syntax\" };\n    }\n  }\n\n  // Parse the line-oriented interchange format as text. Never create HTML nodes from input.\n  function parse(input, { allowEmptyBook = false } = {}) {\n    if (typeof input !== \"string\") fail(\"type\");\n    if (input.length > limits.bytes || bytes(input) > limits.bytes) fail(\"large\");\n    if (!input.trim()) fail(\"empty\");\n    const rows = input.replace(/^\\uFEFF/, \"\").split(/\\r\\n?|\\n/);\n    if (rows.length > limits.lines) fail(\"large\");\n    const format =\n      /^\\s*\u003c!doctype\\s+netscape-bookmark-file-1\\s*>/i.test(input) || /^\\s*\u003cdl(?:\\s[^>]*)?>/im.test(input)\n        ? \"html\"\n        : \"text\";\n    const items = [],\n      skipped = { scheme: 0, private: 0, syntax: 0, layout: 0, prose: 0 };\n    const samples = [];\n    let line = 0,\n      weight = 0,\n      path = [],\n      pending = null,\n      depth = 0,\n      fence = null,\n      roots = 0;\n    const ignore = (type) => {\n      skipped[type]++;\n      if (samples.length \u003c 16) samples.push({ line, type });\n    };\n    function add(href, title) {\n      const x = asWeb(href);\n      if (x.error) {\n        ignore(x.error);\n        return;\n      }\n      const name = title.trim() || x.host;\n      if (\n        name.length > limits.title ||\n        controls.test(name) ||\n        name.includes(\"\\ufffd\") ||\n        /[\\t\\r\\n]/.test(name)\n      ) {\n        ignore(\"syntax\");\n        return;\n      }\n      const parts = path.map((p) => p.label);\n      const dir = parts.join(\"/\").length;\n      weight += x.key.length + dir + name.length;\n      if (dir > limits.path || weight > 48 * 1024 * 1024 || items.length >= limits.links)\n        fail(\"large\", line);\n      const loc = JSON.stringify(parts);\n      items.push({ ...x, title: name, folders: parts, loc, line, id: items.length });\n    }\n    function label(text) {\n      const value = text.trim();\n      if (\n        !value ||\n        value.length > limits.title ||\n        controls.test(value) ||\n        value.includes(\"\\ufffd\") ||\n        /[\\t\\r\\n]/.test(value)\n      )\n        fail(\"folder\", line);\n      return value;\n    }\n    function parseHTML(s) {\n      if (/^\u003cDL(?:\\s[^>]*)?>(?:\\s*\u003cp>)?\\s*$/i.test(s)) {\n        if (depth === 0 && (pending !== null || ++roots > 1)) fail(\"folder\", line);\n        if (depth > 0) {\n          if (pending === null) fail(\"folder\", line);\n          path.push({ label: pending });\n          pending = null;\n        }\n        if (++depth > limits.depth + 1) fail(\"depth\", line);\n        return;\n      }\n      if (/^\u003c\\/DL>(?:\\s*\u003cp>)?\\s*$/i.test(s)) {\n        if (!depth || pending !== null) fail(\"folder\", line);\n        depth--;\n        if (depth) path.pop();\n        return;\n      }\n      const folder = /^(?:\u003cDT>\\s*)?\u003cH3(?:\\s[^>]*)?>([^\u003c]*)\u003c\\/H3>\\s*(?:\u003c\\/DT>)?$/i.exec(s);\n      if (folder) {\n        if (!depth || pending !== null) fail(\"folder\", line);\n        pending = label(decode(folder[1]));\n        return;\n      }\n      const a = /^(?:\u003cDT>\\s*)?\u003cA\\s+([^>]*)>([^\u003c]*)\u003c\\/A>\\s*(?:\u003c\\/DT>)?$/i.exec(s);\n      if (a) {\n        if (!depth || pending !== null) fail(\"folder\", line);\n        const href = readHref(a[1]);\n        if (href === null) {\n          ignore(\"syntax\");\n          return;\n        }\n        add(decode(href), decode(a[2]));\n        return;\n      }\n      if (/^(?:\u003cDT>\\s*)?\u003cHR(?:\\s[^>]*)?>(?:\u003c\\/DT>)?$/i.test(s)) return;\n      if (/^(?:\u003cDT>\\s*)?(?:\u003cA\\b|\u003cH3\\b|\u003c\\/?DL\\b)|\u003cA\\s+[^>]*\\bHREF\\s*=/i.test(s)) {\n        ignore(\"syntax\");\n        return;\n      }\n      if (depth && !/^\u003cp>$/i.test(s)) ignore(\"layout\");\n    }\n    function parseText(s) {\n      if (fence) {\n        if (s.length >= fence.length && s[0] === fence[0] && s.split(\"\").every((ch) => ch === fence[0]))\n          fence = null;\n        return;\n      }\n      const open = /^([`]{3,}|~{3,})/.exec(s);\n      if (open) {\n        fence = open[1];\n        ignore(\"prose\");\n        return;\n      }\n      const h = /^(#{1,6})\\s+(.+)$/.exec(s);\n      if (h) {\n        const level = h[1].length;\n        while (path.length && path[path.length - 1].level >= level) path.pop();\n        path.push({ level, label: label(h[2].replace(/\\s+#+\\s*$/, \"\")) });\n        if (/https?:\\/\\//i.test(h[2])) ignore(\"prose\");\n        return;\n      }\n      const token = s.replace(/^(?:[-+*]|\\d{1,9}[.)])\\s+/, \"\");\n      const web = /^\u003c([^\u003c>\\s]+)>$/.exec(token);\n      if (web) {\n        add(web[1], \"\");\n        return;\n      }\n      const link = /^\\[([^\\[\\]]*)\\]\\((.+)\\)$/.exec(token);\n      if (link) {\n        let url = link[2],\n          parens = 0;\n        if (url.startsWith(\"\u003c\") && url.endsWith(\">\")) url = url.slice(1, -1);\n        else {\n          for (const c of url) {\n            if (c === \"(\") parens++;\n            if (c === \")\" && --parens \u003c 0) break;\n          }\n          if (parens !== 0) {\n            ignore(\"syntax\");\n            return;\n          }\n        }\n        add(decode(url), decode(link[1]));\n        return;\n      }\n      if (/^[a-z][a-z+.-]*:/i.test(token)) {\n        add(token, \"\");\n        return;\n      }\n      ignore(/https?:|href\\s*=|\\]\\(/i.test(s) ? \"syntax\" : \"prose\");\n    }\n    for (let i = 0; i \u003c rows.length; i++) {\n      line = i + 1;\n      if (rows[i].length > limits.line) fail(\"large\", line);\n      const s = rows[i].trim();\n      if (s) (format === \"html\" ? parseHTML : parseText)(s);\n    }\n    if (depth || pending !== null) fail(\"folder\", line);\n    const omitted = Object.values(skipped).reduce((s, v) => s + v, 0);\n    if (!items.length && !(allowEmptyBook && roots === 1 && format === \"html\" && !omitted)) fail(\"none\");\n    return { format, items, skipped, samples, omitted };\n  }\n  // Read quoted attributes one at a time, so a title containing 'href=' never becomes a link.\n  function readHref(str) {\n    const attr = /\\s*([^\\s\"'\u003c>\\/=]+)(?:\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'=\u003c>`]+)))?/y;\n    let pos = 0,\n      url = null;\n    str = str.trimEnd();\n    while (pos \u003c str.length) {\n      attr.lastIndex = pos;\n      const m = attr.exec(str);\n      if (!m || m.index !== pos || (pos > 0 && !/\\s/.test(str[pos]))) return null;\n      if (m[1].toLowerCase() === \"href\") {\n        if (url !== null || (!m[2] && !m[3])) return null;\n        url = m[2] ?? m[3];\n      }\n      pos = attr.lastIndex;\n    }\n    return url;\n  }\n\n  function compare(a, b) {\n    // Maximum address coverage with one slot per occurrence. Reserve exact details first.\n    const partner = new Int32Array(a.items.length).fill(-1),\n      used = new Uint8Array(b.items.length);\n    function pair(key) {\n      const buckets = new Map();\n      for (let j = b.items.length - 1; j >= 0; j--) {\n        if (used[j]) continue;\n        const k = key(b.items[j]);\n        if (!buckets.has(k)) buckets.set(k, []);\n        buckets.get(k).push(j);\n      }\n      for (let i = 0; i \u003c a.items.length; i++) {\n        if (partner[i] !== -1) continue;\n        const q = buckets.get(key(a.items[i]));\n        if (!q?.length) continue;\n        const j = q.pop();\n        used[j] = 1;\n        partner[i] = j;\n      }\n    }\n    pair((x) => x.key + \"\\x00\" + x.loc + \"\\x00\" + x.title);\n    pair((x) => x.key + \"\\x00\" + x.loc);\n    pair((x) => x.key + \"\\x00\" + x.title);\n    pair((x) => x.key);\n    const present = new Set(b.items.map((x) => x.key));\n    const result = { missing: [], extra: [], changed: [], same: [] };\n    let short = 0,\n      moved = 0,\n      renamed = 0,\n      rewritten = 0;\n    for (const x of a.items) {\n      const y = b.items[partner[x.id]];\n      if (!y) {\n        const fewer = present.has(x.key);\n        short += Number(fewer);\n        result.missing.push({ x, fewer });\n        continue;\n      }\n      const where = x.loc !== y.loc,\n        what = x.title !== y.title,\n        raw = x.raw !== y.raw;\n      moved += Number(where);\n      renamed += Number(what);\n      rewritten += Number(raw);\n      result[where || what || raw ? \"changed\" : \"same\"].push({ x, y, where, what, raw });\n    }\n    for (const y of b.items) if (!used[y.id]) result.extra.push({ y });\n    result.counts = {\n      source: a.items.length,\n      arrival: b.items.length,\n      covered: a.items.length - result.missing.length,\n      missing: result.missing.length,\n      fewer: short,\n      absent: result.missing.length - short,\n      extra: result.extra.length,\n      changed: result.changed.length,\n      moved,\n      renamed,\n      rewritten,\n      omittedSource: a.omitted,\n      omittedArrival: b.omitted,\n    };\n    return result;\n  }\n  function write(items) {\n    if (!items.length) fail(\"select\");\n    const header = [\n      \"\u003c!DOCTYPE NETSCAPE-Bookmark-file-1>\",\n      '\u003cMETA HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=UTF-8\">',\n      \"\u003cTITLE>Bookmarks\u003c/TITLE>\",\n      \"\u003cH1>Bookmarks\u003c/H1>\",\n      \"\u003cDL>\u003cp>\",\n    ];\n    let total = header.join(\"\\n\").length + 1;\n    function append(s) {\n      total += bytes(s) + 1;\n      if (total > limits.bytes || header.length >= limits.lines - 1) fail(\"output\");\n      header.push(s);\n    }\n    let before = [];\n    for (const item of items) {\n      const { raw, title, folders } = item;\n      if (\n        asWeb(raw).key !== item.key ||\n        !item.key ||\n        !Array.isArray(folders) ||\n        folders.length > limits.depth\n      )\n        fail(\"syntax\");\n      let common = 0;\n      while (common \u003c before.length && common \u003c folders.length && before[common] === folders[common])\n        common++;\n      for (let j = before.length; j > common; j--) append(\"\u003c/DL>\u003cp>\");\n      for (const name of folders.slice(common)) {\n        append(\"\u003cDT>\u003cH3>\" + escape(name) + \"\u003c/H3>\");\n        append(\"\u003cDL>\u003cp>\");\n      }\n      append('\u003cDT>\u003cA HREF=\"' + escape(raw) + '\">' + escape(title) + \"\u003c/A>\");\n      before = folders;\n    }\n    for (let i = 0; i \u003c= before.length; i++) append(\"\u003c/DL>\u003cp>\");\n    const text = header.join(\"\\n\") + \"\\n\";\n    const check = parse(text);\n    if (\n      check.omitted ||\n      check.items.length !== items.length ||\n      check.items.some(\n        (x, i) => x.raw !== items[i].raw || x.loc !== items[i].loc || x.title !== items[i].title,\n      )\n    )\n      fail(\"roundtrip\");\n    return text;\n  }\n  return Object.freeze({ parse, compare, write, limits });\n})();\nif (typeof module !== \"undefined\" && module.exports) module.exports = BringTheRest;\n\n;\n// SPDX-License-Identifier: Apache-2.0\n\"use strict\";\nconst H = BringTheRest;\nlet groups = null,\n  chosen = null;\nasync function read(file, allowEmptyBook) {\n  if (typeof file === \"string\") return H.parse(file, { allowEmptyBook });\n  if (file.byteLength > H.limits.bytes) throw { kind: \"large\" };\n  let content;\n  try {\n    content = new TextDecoder(\"utf-8\", { fatal: true }).decode(file);\n  } catch {\n    throw { kind: \"encoding\" };\n  }\n  return H.parse(content, { allowEmptyBook });\n}\nfunction skips(doc, side) {\n  if (!doc?.omitted) return null;\n  return { side, total: doc.omitted, skipped: doc.skipped, samples: doc.samples };\n}\nself.onmessage = async (e) => {\n  const m = e.data;\n  let side = \"\";\n  try {\n    if (m.action === \"open\") {\n      side = \"A\";\n      const a = await read(m.a, false);\n      side = \"B\";\n      const b = m.b ? await read(m.b, true) : null;\n      side = \"\";\n      groups = b\n        ? H.compare(a, b)\n        : {\n            missing: a.items.map((x) => ({ x })),\n            counts: { source: a.items.length, omittedSource: a.omitted },\n          };\n      chosen = new Set(groups.missing.map((_, i) => i));\n      const sizes = Object.fromEntries(\n        [\"missing\", \"extra\", \"changed\", \"same\"].map((k) => [k, groups[k]?.length || 0]),\n      );\n      self.postMessage({\n        action: \"summary\",\n        counts: groups.counts,\n        sizes,\n        partial: [skips(a, \"A\"), skips(b, \"B\")].filter(Boolean),\n        selected: chosen.size,\n      });\n      return;\n    }\n    if (!groups) throw { kind: \"bad\" };\n    if (m.action === \"save\") {\n      const rows = groups.missing.filter((_, i) => chosen.has(i)).map((k) => k.x);\n      self.postMessage({ action: \"file\", text: H.write(rows), count: rows.length });\n      return;\n    }\n    if (m.action === \"all\") chosen = m.want ? new Set(groups.missing.map((_, i) => i)) : new Set();\n    if (m.action === \"one\") {\n      if (m.want) chosen.add(m.index);\n      else chosen.delete(m.index);\n      self.postMessage({ action: \"choice\", selected: chosen.size });\n      return;\n    }\n    const start = 12 * m.page;\n    const rows = groups[m.tab].slice(start, start + 12).map((entry, i) => ({\n      ...entry,\n      index: start + i,\n      chosen: m.tab === \"missing\" && chosen.has(start + i),\n    }));\n    self.postMessage({ action: \"list\", tab: m.tab, page: m.page, rows, selected: chosen.size });\n  } catch (err) {\n    self.postMessage({\n      action: \"error\",\n      side,\n      kind: err.kind || \"bad\",\n      line: err.line || 0,\n      writing: m.action === \"save\",\n    });\n  }\n};\n", SHELL="\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'sha256-%hash%'; style-src 'unsafe-inline'; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'\">\n\u003cmeta name=\"referrer\" content=\"no-referrer\">\n\u003ctitle>Bring the Rest · Compare bookmarks and recover only the gaps\u003c/title>\n\u003cmeta name=\"description\" content=\"Compare your original list with the bookmarks saved by another browser. Restore only missing links and copies. Bookmarks HTML, Markdown and URL lists. Works offline.\">\n\u003clink rel=\"canonical\" href=\"https://tryu-ai.github.io/markdown-attachment-check/bookmarks/\">\n\u003clink rel=\"alternate\" hreflang=\"en\" href=\"https://tryu-ai.github.io/markdown-attachment-check/bookmarks/\">\n\u003clink rel=\"alternate\" hreflang=\"zh-Hans\" href=\"https://tryu-ai.github.io/markdown-attachment-check/bookmarks/zh/\">\n\u003cmeta property=\"og:title\" content=\"Bring the Rest · Compare bookmarks and recover only the gaps\">\n\u003cmeta property=\"og:type\" content=\"website\">\n\u003cmeta property=\"og:description\" content=\"Compare your original list with the bookmarks saved by another browser. Restore only missing links and copies. Bookmarks HTML, Markdown and URL lists. Works offline.\">\n\u003cmeta property=\"og:url\" content=\"https://tryu-ai.github.io/markdown-attachment-check/bookmarks/\">\n\u003cmeta property=\"og:image\" content=\"https://tryu-ai.github.io/markdown-attachment-check/bookmarks/cover.png\">\n\u003cmeta property=\"og:image:alt\" content=\"Both lists have eight bookmarks. Two original entries are missing.\">\n\u003cmeta name=\"twitter:card\" content=\"summary_large_image\">\n\u003clink rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cpath fill='%23ffb747' d='M2 8H21V33L11 27L2 33Z'/%3E%3Cpath fill='%232e469c' d='M9 1H28V26L18 20L9 26Z'/%3E%3C/svg%3E\">\n\u003cstyle>/* SPDX-License-Identifier: Apache-2.0 */\n:root {\n  --ink: #171f37;\n  --dim: #505a6e;\n  --paper: #fff;\n  --blue: #263e90;\n  --line: #d3d9e5;\n  --bg: #f7f7f5;\n  --amber: #ffbe55;\n  --red: #903114;\n  --mono: ui-monospace, \"SFMono-Regular\", \"Liberation Mono\", monospace;\n  font-family: \"Avenir Next\", \"Segoe UI\", Arial, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n  font-size: 16px;\n  line-height: 1.56;\n  color: var(--ink);\n  background: var(--bg);\n  scroll-padding-top: 24px;\n  font-variant-numeric: tabular-nums;\n}\n* {\n  box-sizing: border-box;\n}\nbody,\nh1,\nh2,\nh3,\np,\npre {\n  margin: 0;\n}\n[hidden] {\n  display: none !important;\n}\na,\n.link {\n  color: var(--blue);\n  text-underline-offset: 4px;\n}\na:hover,\n.link:hover {\n  text-decoration: underline;\n}\nbutton {\n  appearance: none;\n  border: none;\n  font: inherit;\n  padding: 0;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n}\nbutton:disabled {\n  opacity: 0.52;\n  cursor: default;\n}\ninput {\n  font: inherit;\n  accent-color: var(--blue);\n}\n:focus-visible {\n  outline: 3px solid #1d77db;\n  outline-offset: 4px;\n}\n.skip {\n  position: absolute;\n  left: -10000px;\n}\n.skip:focus {\n  left: 16px;\n  top: 22px;\n  background: white;\n}\n.wrap {\n  width: min(100% - 70px, 1090px);\n  margin-inline: auto;\n}\nheader,\n.word,\nnav,\n.row,\n.actions,\n.stamp,\n.ribbon,\n.storyActions,\n.btn,\n.switch,\n.drop,\n.entry,\n.name,\n#selection,\n.filters,\n.pagination,\n.cap,\n#partial label,\n.again {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n}\nheader,\n.row,\n.stamp,\n.ribbon,\n.storyActions {\n  justify-content: space-between;\n}\nheader {\n  height: 76px;\n  border-bottom: 1px solid var(--line);\n  font-weight: 580;\n}\nheader a {\n  color: var(--ink);\n  text-decoration: none;\n}\n.word {\n  font-size: 21px;\n  font-weight: 820;\n  letter-spacing: -0.048em;\n  gap: 10px;\n}\nnav {\n  color: var(--dim);\n  font-size: 14px;\n  gap: 29px;\n}\nnav button:hover {\n  text-decoration: underline;\n  text-underline-offset: 4px;\n}\nnav a:last-child {\n  border: 1px solid #c4ccda;\n  border-radius: 24px;\n  padding: 4px 14px;\n}\nh1,\nh2,\nh3 {\n  line-height: 1.19;\n  text-wrap: balance;\n}\nh1 {\n  margin: 15px 0;\n  font-size: clamp(36px, 4.6vw, 59px);\n  letter-spacing: -0.059em;\n  font-weight: 790;\n  line-height: 1.13;\n}\nh1 em {\n  font-style: normal;\n  color: var(--blue);\n}\nh2 {\n  font-size: clamp(23px, 2.5vw, 33px);\n  letter-spacing: -0.039em;\n}\nh3 {\n  font-size: 18px;\n  letter-spacing: -0.023em;\n}\nhtml:lang(zh) h1 {\n  font-size: clamp(34px, 4.1vw, 53px);\n  letter-spacing: -0.047em;\n  line-height: 1.22;\n}\n.cap {\n  font: 650 13px/1.6 var(--mono);\n  color: var(--blue);\n  letter-spacing: 0.09em;\n  text-transform: uppercase;\n  gap: 9px;\n}\n.cap i {\n  width: 9px;\n  height: 9px;\n  border-radius: 50%;\n  display: inline-block;\n  background: #237763;\n  box-shadow: 0 0 0 4px #d2ece3;\n  margin: 0 5px;\n}\n.lead {\n  display: grid;\n  align-items: center;\n  gap: clamp(22px, 4vw, 55px);\n  grid-template-columns: 1.14fr 1fr;\n  padding: 47px 0;\n}\n.leadText > p:not(.cap) {\n  font-size: 18px;\n  line-height: 1.65;\n  max-width: 535px;\n  color: var(--dim);\n  text-wrap: pretty;\n}\n.actions {\n  flex-wrap: wrap;\n}\n.leadText .actions {\n  margin-top: 23px;\n}\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  border: 1px solid #a9b6d0;\n  gap: 7px;\n  background: white;\n  border-radius: 10px;\n  min-height: 44px;\n  padding: 10px 17px;\n  font-weight: 670;\n  font-size: 15px;\n  line-height: 1.35;\n  color: var(--blue);\n  text-decoration: none;\n}\n.btn.primary {\n  color: #fff;\n  border-color: var(--blue);\n  background: var(--blue);\n}\n.btn:hover:not(:disabled) {\n  background: #ecf1ff;\n  text-decoration: none;\n}\n.btn.primary:hover:not(:disabled) {\n  background: #192b69;\n}\n.postcard {\n  border-radius: 20px;\n  background: #202f64;\n  color: white;\n  padding: 22px 26px 23px;\n  box-shadow: 0 9px 25px -13px #14255755;\n}\n.stamp {\n  padding-bottom: 12px;\n  border-bottom: 1px dashed #7f8bab;\n  margin-bottom: 13px;\n  color: #e6ebff;\n  font-size: 13px;\n  text-transform: uppercase;\n  letter-spacing: 0.06em;\n  font-weight: 635;\n}\n#stamp {\n  background: #ffce81;\n  color: #402700;\n  border-radius: 18px;\n  padding: 3px 13px;\n  letter-spacing: 0;\n  white-space: nowrap;\n}\n.done #stamp {\n  background: #a8efd8;\n  color: #154638;\n}\n.ribbon {\n  margin-bottom: 6px;\n  color: #e5ebff;\n  font-size: 14px;\n}\n.ribbon strong {\n  font-family: var(--mono);\n  font-size: 17px;\n}\n.tiles {\n  display: grid;\n  grid-template-columns: repeat(8, 1fr);\n  gap: 7px;\n}\n.tiles i {\n  display: flex;\n  height: 46px;\n  align-items: flex-start;\n  justify-content: center;\n  background: #d0dcff;\n  color: #172e62;\n  font: 700 16px var(--mono);\n  padding-top: 9px;\n  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);\n  border-radius: 4px 4px 0 0;\n}\n.tiles .missing {\n  background: var(--amber);\n  color: #382500;\n}\n.tiles .extra {\n  color: #f3f7ff;\n  background: repeating-linear-gradient(125deg, #526496, #526496 3px, #455887 3px, #455887 6px);\n}\n.tiles .found {\n  background: #9ce7cc;\n  color: #134c38;\n}\n.done #toTiles {\n  grid-template-columns: repeat(10, 1fr);\n  gap: 4px;\n}\n.done #fromTiles .missing {\n  background: #9ce7cc;\n  color: #134c38;\n}\n#fromTiles {\n  margin-bottom: 13px;\n}\n#illustration {\n  font-size: 15px;\n  line-height: 1.4;\n  color: white;\n  margin: 13px 0 16px;\n  min-height: 2.8em;\n}\n.storyActions button,\n.storyActions a {\n  font-size: 14px;\n  color: white;\n  font-weight: 650;\n}\n.storyActions button {\n  border-radius: 9px;\n  background: white;\n  color: #1b336b;\n  padding: 8px 15px;\n}\n.storyActions button:hover {\n  background: #e3edff;\n}\n.storyActions :focus-visible {\n  outline-color: var(--amber);\n}\n.paper {\n  padding: 26px 29px 12px;\n  background: white;\n  border: 1px solid var(--line);\n  border-radius: 18px;\n  box-shadow: 0 6px 15px -17px #15204a50;\n}\n.switch {\n  gap: 4px;\n  background: #eef0f7;\n  border-radius: 10px;\n  padding: 4px;\n}\n.switch button,\n.filters button {\n  padding: 8px 16px;\n  border-radius: 8px;\n  font-size: 14px;\n  font-weight: 660;\n  color: var(--dim);\n}\n.switch button[aria-pressed=\"true\"] {\n  background: white;\n  color: var(--blue);\n  box-shadow: 0 1px 5px #1b25451c;\n}\n.guide {\n  color: var(--dim);\n  margin: 10px 0 16px;\n}\n.picks {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 16px;\n}\n.picks.single {\n  grid-template-columns: 1fr;\n}\n.drop {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;\n  gap: 12px;\n  background: #f6f8ff;\n  border: 1px dashed #8399c7;\n  min-height: 112px;\n  border-radius: 13px;\n  padding: 18px;\n}\n.letter {\n  font: 760 18px var(--mono);\n  color: var(--blue);\n  background: #dbe5ff;\n  align-self: center;\n  display: inline-flex;\n  width: 36px;\n  height: 45px;\n  padding-top: 9px;\n  justify-content: center;\n  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);\n  border-radius: 3px;\n}\n.drop h3 {\n  font-size: 17px;\n}\n.drop p,\n.notes,\n.help,\n.sub,\n.scope p,\nfooter {\n  color: var(--dim);\n}\n.drop p {\n  font-size: 14px;\n  line-height: 1.45;\n  margin-top: 3px;\n}\n.drop .btn {\n  font-size: 14px;\n  padding: 8px 13px;\n  min-height: 40px;\n}\n.drop.chosen {\n  border: 1px solid #7890bf;\n  background: #f3f8ff;\n}\n.drop.drag {\n  border: 2px solid var(--blue);\n  background: #e4ebff;\n}\n.notes {\n  font-size: 14px;\n  margin: 12px 0;\n  flex-wrap: wrap;\n}\n.link {\n  font-size: 14px;\n  font-weight: 640;\n}\n#fail,\n#partial {\n  background: #fff0dc;\n  color: #692d12;\n  border-radius: 10px;\n  padding: 13px 18px;\n  margin-top: 13px;\n}\n#partial p,\n#partial label {\n  margin-top: 8px;\n}\n#partial label {\n  font-weight: 570;\n}\n#loading:not(:empty),\n#downloadStatus:not(:empty) {\n  margin-bottom: 14px;\n  color: var(--blue);\n  font-weight: 600;\n}\ndetails {\n  border-top: 1px solid var(--line);\n}\nsummary {\n  font-weight: 640;\n  cursor: pointer;\n  padding: 13px 0;\n  color: var(--ink);\n}\ndetails[open] {\n  padding-bottom: 19px;\n}\ndetails p + p,\npre + p,\np + pre {\n  margin-top: 10px;\n}\n.help summary {\n  font-size: 15px;\n}\n#report {\n  margin: 45px 0;\n}\n#kind {\n  margin-bottom: 6px;\n}\n#report h2 {\n  max-width: 720px;\n}\n.counts {\n  border: 1px solid var(--line);\n  border-radius: 16px;\n  display: flex;\n  margin: 24px 0 14px;\n  background: white;\n  overflow: hidden;\n}\n.counts > div {\n  min-width: 0;\n  flex: 1;\n  padding: 16px 21px;\n}\n.counts > div + div {\n  border-left: 1px solid var(--line);\n}\n.counts span {\n  font-size: 14px;\n  color: var(--dim);\n  font-weight: 580;\n}\n.counts b {\n  font-size: 34px;\n  letter-spacing: -0.04em;\n  display: block;\n  line-height: 1.24;\n  overflow-wrap: anywhere;\n}\n.counts .loss {\n  background: #ffeed5;\n  color: #772d13;\n}\n.loss span {\n  color: inherit;\n}\n.filters {\n  border-bottom: 1px solid var(--line);\n  gap: 8px;\n  flex-wrap: wrap;\n  padding-top: 10px;\n}\n.filters button {\n  border-radius: 7px 7px 0 0;\n  padding: 10px 17px;\n  font-size: 15px;\n}\n.filters button[aria-pressed=\"true\"] {\n  background: #e0e7fa;\n  color: #192e71;\n  box-shadow: inset 0 -3px 0 var(--blue);\n}\n.filters button:enabled:hover {\n  background: #eff3fb;\n}\n.listbar {\n  margin: 18px 0 12px;\n  font-size: 14px;\n  color: var(--dim);\n}\n#listcap {\n  margin-left: auto;\n  font-family: var(--mono);\n}\n#selection {\n  gap: 19px;\n}\n.cards {\n  display: grid;\n  gap: 11px;\n}\n.entry {\n  align-items: flex-start;\n  gap: 13px;\n  border-radius: 12px;\n  border: 1px solid var(--line);\n  padding: 17px 19px;\n  background: white;\n}\n.entry input,\n#partial input {\n  width: 21px;\n  height: 21px;\n  margin: 2px 0 0;\n  cursor: pointer;\n  flex-shrink: 0;\n}\n.content {\n  min-width: 0;\n  overflow-wrap: anywhere;\n  flex: 1;\n}\n.name {\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.name b {\n  font-size: 17px;\n}\n.badge {\n  border-radius: 5px;\n  padding: 2px 9px;\n  font-size: 13px;\n  letter-spacing: 0.003em;\n  background: #e5e9fa;\n  color: #212e69;\n  font-weight: 650;\n}\n.badge.missing {\n  color: #853312;\n  background: #fff0d4;\n}\n.badge.extra {\n  color: #4c4f69;\n  background: #eff0f3;\n}\n.badge.same {\n  color: #145740;\n  background: #e1f4ec;\n}\n.sub {\n  font-size: 14px;\n  margin-top: 3px;\n}\n.entry details {\n  border: none;\n  padding: 0;\n}\n.entry summary {\n  color: var(--blue);\n  padding: 4px 0 0;\n  font-size: 14px;\n  font-weight: 560;\n}\n.literal {\n  font: 14px/1.5 var(--mono);\n  background: #f2f4fa;\n  border-radius: 5px;\n  color: var(--ink);\n  padding: 9px 11px;\n  margin-top: 7px;\n  overflow-wrap: anywhere;\n  unicode-bidi: plaintext;\n}\n.pagination,\n.again {\n  justify-content: center;\n  margin: 17px 0;\n}\n.savePanel {\n  background: #e3eafa;\n  border-radius: 15px;\n  padding: 19px 22px;\n  margin: 17px 0;\n}\n.savePanel p {\n  font-size: 14px;\n  margin-top: 5px;\n  color: #414f70;\n}\n.savePanel > p {\n  border-top: 1px solid #bfcae1;\n  padding-top: 12px;\n  margin-top: 15px;\n}\n.savePanel .btn {\n  flex: none;\n}\n.secondary {\n  gap: 20px;\n}\n.scope {\n  margin: 55px 0 44px;\n  max-width: 900px;\n}\n.scope h2 {\n  margin-bottom: 17px;\n}\n.scope summary {\n  padding-block: 16px;\n}\n.scope details:last-child {\n  border-bottom: 1px solid var(--line);\n}\npre {\n  font: 14px/1.6 var(--mono);\n  background: white;\n  border-radius: 8px;\n  padding: 14px;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\nfooter {\n  font-size: 14px;\n  border-top: 1px solid var(--line);\n  padding: 18px 0 35px;\n}\nfooter details {\n  margin-top: 14px;\n}\nfooter pre {\n  font-size: 12px;\n}\n@media (max-width: 960px) {\n  .wrap {\n    width: calc(100% - 44px);\n  }\n  .lead {\n    padding: 36px 0;\n    gap: 26px;\n    grid-template-columns: 1fr 1fr;\n  }\n  .leadText > p:not(.cap) {\n    font-size: 16px;\n  }\n  .lead .actions {\n    gap: 10px;\n  }\n  .btn {\n    font-size: 14px;\n    padding-inline: 13px;\n  }\n  .postcard {\n    padding: 18px 20px;\n  }\n  .tiles {\n    gap: 5px;\n  }\n  .drop {\n    align-items: start;\n    grid-template-columns: auto 1fr;\n    gap: 10px;\n  }\n  .letter {\n    align-self: start;\n    grid-row: span 2;\n  }\n  .drop .btn {\n    justify-self: start;\n    align-self: end;\n  }\n  .counts > div {\n    padding: 15px;\n  }\n}\n@media (max-width: 765px) {\n  .wrap {\n    max-width: 605px;\n    width: calc(100% - 34px);\n  }\n  header {\n    height: 65px;\n  }\n  .word {\n    font-size: 18px;\n    gap: 8px;\n  }\n  nav {\n    gap: 15px;\n    font-size: 14px;\n  }\n  .lead {\n    grid-template-columns: 1fr;\n    gap: 24px;\n    padding: 29px 0;\n  }\n  h1 {\n    font-size: clamp(36px, 8.9vw, 52px);\n    margin: 10px 0 14px;\n  }\n  html:lang(zh) h1 {\n    font-size: clamp(30px, 8.2vw, 44px);\n  }\n  .leadText .actions {\n    margin-top: 18px;\n  }\n  .wrapSmall {\n    flex-wrap: wrap;\n  }\n  .paper {\n    padding: 17px 18px 9px;\n  }\n  .picks {\n    grid-template-columns: 1fr;\n    gap: 11px;\n  }\n  .drop {\n    grid-template-columns: auto minmax(0, 1fr) auto;\n    align-items: center;\n    min-height: 96px;\n    padding: 14px;\n  }\n  .drop .letter {\n    align-self: center;\n    grid-row: auto;\n  }\n  .drop .btn {\n    align-self: center;\n  }\n  .counts span {\n    font-size: 13px;\n  }\n  .counts b {\n    font-size: 25px;\n  }\n  .counts > div {\n    padding: 12px 10px;\n  }\n  .filters {\n    gap: 5px;\n  }\n  .filters button {\n    font-size: 14px;\n    padding: 9px 13px;\n  }\n  #report {\n    margin: 31px 0;\n  }\n}\n@media (max-width: 540px) {\n  .wrap {\n    width: calc(100% - 28px);\n  }\n  nav {\n    gap: 12px;\n    font-size: 13px;\n  }\n  nav a:first-of-type {\n    display: none;\n  }\n  nav a:last-child {\n    padding: 3px 9px;\n  }\n  .word svg {\n    width: 25px;\n  }\n  .word {\n    gap: 5px;\n    font-size: 17px;\n  }\n  .leadText .btn {\n    padding: 10px 12px;\n  }\n  .actions,\n  .secondary {\n    gap: 10px;\n  }\n  .postcard {\n    border-radius: 15px;\n    padding: 16px 17px;\n  }\n  .stamp {\n    margin-bottom: 9px;\n    padding-bottom: 10px;\n  }\n  #illustration {\n    font-size: 14px;\n    margin: 10px 0;\n    min-height: 2.8em;\n  }\n  .tiles i {\n    height: 39px;\n    font-size: 14px;\n  }\n  #fromTiles {\n    margin-bottom: 7px;\n  }\n  .storyActions button {\n    padding: 7px 11px;\n  }\n  .guide {\n    font-size: 15px;\n  }\n  .paper {\n    padding: 16px 13px 6px;\n  }\n  .switch {\n    width: 100%;\n  }\n  .switch button {\n    flex: 1;\n    padding-inline: 7px;\n  }\n  .drop {\n    grid-template-columns: auto minmax(0, 1fr);\n    padding: 11px;\n    gap: 7px 11px;\n  }\n  .drop .letter {\n    align-self: start;\n    grid-row: span 2;\n    width: 29px;\n    height: 39px;\n    font-size: 16px;\n  }\n  .drop .btn {\n    font-size: 14px;\n    justify-self: stretch;\n  }\n  .notes {\n    font-size: 13px;\n    gap: 6px;\n    margin-top: 10px;\n  }\n  .help summary {\n    font-size: 14px;\n  }\n  .counts {\n    display: grid;\n    grid-template-columns: repeat(6, 1fr);\n    margin: 17px 0 12px;\n  }\n  .counts > div {\n    grid-column: span 3;\n  }\n  .counts > div:nth-child(n + 3) {\n    border-top: 1px solid var(--line);\n    grid-column: span 2;\n  }\n  .counts > div:nth-child(3) {\n    border-left: 0;\n  }\n  .filters {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 7px;\n    border: none;\n    padding-top: 0;\n  }\n  .filters button {\n    background: white;\n    border: 1px solid var(--line);\n    border-radius: 9px;\n    padding: 8px;\n  }\n  .entry {\n    padding: 14px 12px;\n    gap: 10px;\n  }\n  .savePanel {\n    padding: 15px;\n  }\n  .savePanel .btn {\n    width: 100%;\n  }\n  #partial {\n    font-size: 14px;\n    padding: 14px;\n  }\n  #partial label {\n    align-items: start;\n  }\n  .scope {\n    margin: 40px 0;\n  }\n}\n@media (max-width: 364px) {\n  .wrap {\n    width: calc(100% - 20px);\n  }\n  .word {\n    font-size: 15px;\n  }\n  nav {\n    gap: 7px;\n    font-size: 12px;\n  }\n  h1 {\n    font-size: 33px;\n  }\n  html:lang(zh) h1 {\n    font-size: 28px;\n  }\n  .tiles i {\n    font-size: 12px;\n  }\n  .leadText .btn {\n    padding: 8px;\n    font-size: 13px;\n  }\n}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003ca class=\"skip\" href=\"#files\">Skip to files\u003c/a>\n\u003cheader class=\"wrap\">\n \u003ca href=\"https://tryu-ai.github.io/markdown-attachment-check/\" class=\"word\">\u003csvg aria-hidden=\"true\" width=\"30\" height=\"34\" viewBox=\"0 0 30 34\">\u003cpath fill=\"#ffb747\" d=\"M2 8H21V33L11 27L2 33Z\"/>\u003cpath fill=\"#2e469c\" d=\"M9 1H28V26L18 20L9 26Z\"/>\u003c/svg>Bring the Rest\u003c/a>\n \u003cnav aria-label=\"Navigation\">\u003cbutton id=\"offline\">Save offline\u003c/button>\u003ca href=\"https://github.com/tryu-ai/markdown-attachment-check/tree/main/bookmarks\">GitHub ↗\u003c/a>\u003ca lang=\"zh-Hans\" href=\"https://tryu-ai.github.io/markdown-attachment-check/bookmarks/zh/\">中文\u003c/a>\u003c/nav>\n\u003c/header>\n\u003cmain class=\"wrap\">\n \u003csection class=\"lead\">\n  \u003cdiv class=\"leadText\">\n   \u003cp class=\"cap\">\u003ci aria-hidden=\"true\">\u003c/i>Local bookmark check\u003c/p>\n   \u003ch1>Eight in. Eight out.\u003cbr>\u003cem>Two missing.\u003c/em>\u003c/h1>\n   \u003cp>Compare your original list with an export from the new browser. Find missing links and lost copies, then bring over just those entries.\u003c/p>\n   \u003cdiv class=\"actions\">\n    \u003ca class=\"btn primary\" id=\"start\" href=\"#files\">Check my bookmarks ↓\u003c/a>\n    \u003ca class=\"btn\" id=\"convert\" href=\"#files\">Convert a list\u003c/a>\n   \u003c/div>\n  \u003c/div>\n  \u003cdiv class=\"postcard\" id=\"story\" aria-label=\"Invented example\" role=\"group\">\n    \u003cdiv class=\"stamp\">\u003cspan>Demo · Weekend trip\u003c/span>\u003cspan id=\"stamp\">2 missing\u003c/span>\u003c/div>\n    \u003cdiv class=\"ribbon\">\u003cb>Original\u003c/b>\u003cstrong>08\u003c/strong>\u003c/div>\n    \u003cdiv class=\"tiles\" id=\"fromTiles\" aria-hidden=\"true\">\u003c/div>\n    \u003cdiv class=\"ribbon\">\u003cb id=\"targetLabel\">New browser\u003c/b>\u003cstrong id=\"toCount\">08\u003c/strong>\u003c/div>\n    \u003cdiv class=\"tiles\" id=\"toTiles\" aria-hidden=\"true\">\u003c/div>\n    \u003cp id=\"illustration\" role=\"status\">03 and 04 are gone. Two new links keep the count at eight.\u003c/p>\n    \u003cdiv class=\"storyActions\">\u003cbutton id=\"repairDemo\" aria-pressed=\"false\">Try adding the two\u003c/button>\u003ca href=\"#report\" id=\"demo\">See the list ↓\u003c/a>\u003c/div>\n  \u003c/div>\n \u003c/section>\n \u003cnoscript>Enable JavaScript or download the CLI from GitHub.\u003c/noscript>\n \u003csection id=\"files\" class=\"paper\" aria-labelledby=\"filetitle\">\n   \u003cdiv class=\"row wrapSmall\">\u003ch2 id=\"filetitle\">Your bookmarks\u003c/h2>\n    \u003cdiv class=\"switch\" role=\"group\" aria-label=\"Task\">\n     \u003cbutton id=\"both\" aria-pressed=\"true\">Compare two\u003c/button>\n     \u003cbutton id=\"single\" aria-pressed=\"false\">Convert one\u003c/button>\n    \u003c/div>\n   \u003c/div>\n   \u003cp class=\"guide\" id=\"hint\">Export the original list, then export bookmarks HTML from the destination browser. Choose both to compare locally.\u003c/p>\n   \u003cdiv class=\"picks\" id=\"inputs\">\n    \u003cdiv class=\"drop\" id=\"sideA\">\n     \u003cspan class=\"letter\" aria-hidden=\"true\">A\u003c/span>\n     \u003cdiv>\u003ch3>Original list\u003c/h3>\n      \u003cp id=\"infoA\">Bookmarks HTML, Markdown or web links\u003c/p>\u003c/div>\n     \u003cinput type=\"file\" id=\"a\" accept=\".html,.htm,.md,.markdown,.txt\" hidden>\n     \u003cbutton class=\"btn\" id=\"getA\" aria-label=\"Choose original list\">Choose file\u003c/button>\n    \u003c/div>\n    \u003cdiv class=\"drop\" id=\"sideB\">\n     \u003cspan class=\"letter\" aria-hidden=\"true\">B\u003c/span>\n     \u003cdiv>\u003ch3>Destination export\u003c/h3>\n     \u003cp id=\"infoB\">Bookmarks HTML or another list\u003c/p>\u003c/div>\n     \u003cinput type=\"file\" id=\"b\" accept=\".html,.htm,.md,.markdown,.txt\" hidden>\n     \u003cbutton class=\"btn\" id=\"getB\" aria-label=\"Choose destination list\">Choose file\u003c/button>\n    \u003c/div>\n   \u003c/div>\n   \u003cdiv class=\"row notes\">\n    \u003cspan>HTTP &amp; HTTPS · Up to 32 MiB and 50,000 entries each\u003c/span>\n    \u003cbutton class=\"link\" id=\"clear\" hidden>Clear both files\u003c/button>\n   \u003c/div>\n   \u003cp id=\"loading\" role=\"status\">\u003c/p>\u003cp id=\"fail\" role=\"alert\" hidden>\u003c/p>\n   \u003cdetails class=\"help\">\u003csummary>Export from Arc, Chrome or Firefox\u003c/summary>\n     \u003cp>\u003cb>Arc\u003c/b> · Follow the \u003ca href=\"https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc\">official instructions ↗\u003c/a> to save Arc Data Export.md. Try Convert one, review the preview and check the skipped lines. Save Easels separately.\u003c/p>\n     \u003cp>\u003cb>Chrome\u003c/b> · \u003ca href=\"https://support.google.com/chrome/answer/96816\">Open Bookmark Manager and choose Export bookmarks from its menu ↗\u003c/a>\u003c/p>\n     \u003cp>\u003cb>Firefox\u003c/b> · \u003ca href=\"https://support.mozilla.org/en-US/kb/export-firefox-bookmarks-to-backup-or-transfer\">Open Manage Bookmarks, then Import and Backup, then Export Bookmarks to HTML ↗\u003c/a>\u003c/p>\n     \u003cp>Use ordinary files you export yourself. Keep browser profiles, account data and backup databases separate. Switch to Compare two to recheck the destination export.\u003c/p>\n   \u003c/details>\n \u003c/section>\n \u003csection id=\"report\" aria-labelledby=\"result\" tabindex=\"-1\">\n   \u003cdiv class=\"row wrapSmall\">\u003cdiv>\u003cp id=\"kind\" class=\"cap\">\u003c/p>\u003ch2 id=\"result\">\u003c/h2>\u003c/div>\n    \u003cbutton class=\"btn\" id=\"numbers\">Save counts only\u003c/button>\n   \u003c/div>\n   \u003cdiv class=\"counts\" id=\"counts\">\u003c/div>\n   \u003cdiv id=\"partial\" hidden>\u003ch3>Some lines were skipped\u003c/h3>\n    \u003cp id=\"skipcounts\">\u003c/p>\u003cp id=\"lines\">\u003c/p>\n    \u003clabel>\u003cinput id=\"okPartial\" type=\"checkbox\">I reviewed these lines and want to export the selected readable entries.\u003c/label>\n   \u003c/div>\n   \u003cp class=\"guide\" id=\"explain\">\u003c/p>\n   \u003cdiv id=\"filters\" class=\"filters\" role=\"group\" aria-label=\"View entries\">\n    \u003cbutton data-tab=\"missing\">\u003c/button>\u003cbutton data-tab=\"extra\">\u003c/button>\n    \u003cbutton data-tab=\"changed\">\u003c/button>\u003cbutton data-tab=\"same\">\u003c/button>\n   \u003c/div>\n   \u003cdiv class=\"row listbar\">\n    \u003cdiv id=\"selection\">\u003cbutton id=\"selectAll\" class=\"link\">Select all\u003c/button>\u003cbutton id=\"selectNone\" class=\"link\">Select none\u003c/button>\u003c/div>\n    \u003cspan id=\"listcap\">\u003c/span>\n   \u003c/div>\n   \u003cdiv class=\"cards\" id=\"cards\">\u003c/div>\n   \u003cdiv class=\"pagination\" id=\"pages\">\u003cbutton class=\"btn\" id=\"prev\">Previous\u003c/button>\u003cspan id=\"page\">\u003c/span>\u003cbutton class=\"btn\" id=\"next\">Next\u003c/button>\u003c/div>\n   \u003cdiv class=\"savePanel\" id=\"savePanel\">\n    \u003cdiv class=\"row wrapSmall\">\u003cdiv>\u003ch3 id=\"saveTitle\">\u003c/h3>\u003cp id=\"saving\">\u003c/p>\u003c/div>\n      \u003cbutton class=\"btn primary\" id=\"save\">\u003c/button>\u003c/div>\n    \u003cp>Includes selected URLs, titles and folders. Keep it private. Use the browser’s bookmark import command, keep the original and export B again to recheck.\u003c/p>\n   \u003c/div>\n   \u003cp id=\"downloadStatus\" role=\"status\">\u003c/p>\n   \u003cdiv class=\"actions secondary\">\u003cbutton class=\"link\" id=\"demoA\">↓ Sample A · Markdown\u003c/button>\u003cbutton class=\"link\" id=\"demoB\">↓ Sample B · HTML\u003c/button>\u003c/div>\n \u003c/section>\n \u003cdiv id=\"waiting\" class=\"again\" hidden>\u003cbutton id=\"reset\" class=\"link\">Clear and show the demo\u003c/button>\u003c/div>\n \u003csection class=\"scope\">\n   \u003ch2>What gets checked?\u003c/h2>\n   \u003cdetails>\u003csummary>What if I saved a link three times?\u003c/summary>\n    \u003cp>Each copy matches once. First reserve identical address, folder path and title. Then prefer the same folder, then the same title, then file order. Shortages count as missing. A browser adding a wrapper folder can flag many paths as changed.\u003c/p>\n    \u003cp>Pre-existing bookmarks in the destination also count. This checks what is present now. It cannot tell who imported it or whether the page still works.\u003c/p>\n   \u003c/details>\n   \u003cdetails>\u003csummary>What about Unicode, queries and page anchors?\u003c/summary>\n    \u003cp>Pairs by browser URL serialization. It can normalize hostname case, default ports, dot segments and Unicode. Changed spellings appear separately. Queries, parameter order, tracking tags, fragments and the difference between /doc and /doc/ stay significant. The server may treat some addresses as equivalent.\u003c/p>\n   \u003c/details>\n   \u003cdetails>\u003csummary>Supported files and limits\u003c/summary>\n    \u003cp>Use UTF-8. Common Netscape bookmarks HTML with one anchor or folder heading per line, or a plain URL, angle-bracket URL or simple Markdown link per line with optional bullets. Headings with one to six # signs set folders. A missing title becomes the hostname.\u003c/p>\n    \u003cpre># Travel\n## Weekend\n- [Map](https://example.org/map?day=2)\n- https://example.net/guide#city\u003c/pre>\n    \u003cp>Indentation does not create folders. Complex Markdown, non-web addresses, URLs with sign-in details, icons, tags, empty folders and browsing history are outside recovery. Check skipped lines and the final file. Arc support is based on the documented format and synthetic examples. No real Arc account was tested.\u003c/p>\n   \u003c/details>\n   \u003cdetails>\u003csummary>Tests, privacy and source\u003c/summary>\n    \u003cp>Eight synthetic pairs ran through new desktop Firefox profiles. Four deliberately had equal counts and missing entries. For 19 of the 34 gaps, another copy of the link remained. Combining the arrivals with 34 selected additions covered the originals. Appending all 168 originals also worked, with 134 more copies. Manual import behavior can differ. \u003ca href=\"https://github.com/tryu-ai/markdown-attachment-check/tree/main/bookmarks/study/\">Reproduce ↗\u003c/a>\u003c/p>\n    \u003cp>Files stay on this page. Bookmark destinations are never contacted. Loading the hosted page and following external links use the network. The offline copy contains only code, examples and licensing. Exported bookmarks may carry private query parameters. \u003ca href=\"https://github.com/tryu-ai/markdown-attachment-check/tree/main/bookmarks\">GitHub ↗\u003c/a>\u003c/p>\n   \u003c/details>\n \u003c/section>\n\u003c/main>\n\u003cfooter class=\"wrap\">\n \u003cdiv class=\"row wrapSmall\">\u003ca href=\"https://tryu-ai.github.io/markdown-attachment-check/\">← Compare note attachments\u003c/a>\u003cspan>Bring the Rest · tryu-ai\u003c/span>\u003c/div>\n \u003cdetails>\u003csummary>License · Apache-2.0\u003c/summary>\u003cpre>Bring the Rest · Still Attached?\nCopyright 2026 tryu-ai. Apache License 2.0.\nOriginal tool, fixtures and aggregate results. The links in the examples\nuse reserved example domains. The round trip used a separate installation\nof Firefox. No browser binary, profile or actual user bookmarks are bundled.\n\n\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      &quot;License&quot; shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      &quot;Legal Entity&quot; shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      &quot;control&quot; means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      &quot;Source&quot; form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      &quot;Object&quot; form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      &quot;Work&quot; shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      &quot;Contribution&quot; shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, &quot;submitted&quot;\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;\n\n      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;\n      replaced with your own identifying information. (Don&#x27;t include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same &quot;printed page&quot; as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n\u003c/pre>\u003c/details>\n\u003c/footer>\n\u003cscript>%script%\u003c/script>\n\u003c/body>\n\u003c/html>\n";
+// SPDX-License-Identifier: Apache-2.0
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id),
+    en = document.documentElement.lang === "en";
+  const t = (a, b) => (en ? b : a);
+  const hide = (id, x = true) => ($(id).hidden = x);
+  const set = (id, s) => ($(id).textContent = s);
+  const fmt = (n) => n.toLocaleString("en-US");
+  const clean = SHELL.replace(
+    "%hash%",
+    () =>
+      document
+        .querySelector('meta[http-equiv="Content-Security-Policy"]')
+        .content.match(/sha256-([A-Za-z0-9+/]{43}=)/)[1],
+  ).replace("%script%", () => document.currentScript.textContent);
+  function download(name, text, type) {
+    const a = document.createElement("a"),
+      url = URL.createObjectURL(new Blob([text], { type: type + ";charset=utf-8" }));
+    a.download = name;
+    a.href = url;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function el(tag, text, cls) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  let added = false;
+  function illustration() {
+    const ids = ["01", "02", "03", "04", "05", "06", "07", "08"];
+    $("fromTiles").replaceChildren(
+      ...ids.map((x) => el("i", x, ["03", "04"].includes(x) ? "missing" : "")),
+    );
+    $("toTiles").replaceChildren(
+      ...["01", "02", "+", "+", "05", "06", "07", "08", ...(added ? ["03", "04"] : [])].map((x, i) =>
+        el("i", x, x === "+" ? "extra" : i >= 8 ? "found" : ""),
+      ),
+    );
+    $("repairDemo").setAttribute("aria-pressed", added);
+    $("story").classList.toggle("done", added);
+    set("stamp", added ? t("8 条都在", "All 8 found") : t("缺 2 条", "2 missing"));
+    set("targetLabel", added ? t("补回以后", "With additions") : t("新浏览器", "New browser"));
+    set("toCount", added ? "10" : "08");
+    set("repairDemo", added ? t("重看原样", "Reset example") : t("试着补回两条", "Try adding the two"));
+    set(
+      "illustration",
+      added
+        ? t(
+            "原来 8 条已找齐，两条新书签也保留了。",
+            "All eight originals are covered. The two new links stay.",
+          )
+        : t(
+            "03 和 04 不见了。两条新书签刚好填平总数。",
+            "03 and 04 are gone. Two new links keep the count at eight.",
+          ),
+    );
+  }
+  $("repairDemo").onclick = () => {
+    added = !added;
+    illustration();
+  };
+  $("offline").onclick = () =>
+    download(t("bring-the-rest-zh.html", "bring-the-rest.html"), clean, "text/html");
+  $("demoA").onclick = () => download("trip.md", FIXTURE.a, "text/markdown");
+  $("demoB").onclick = () => download("arrival.html", FIXTURE.b, "text/html");
+  const names = {
+    missing: t("缺项", "Missing"),
+    extra: t("新列表多出", "Extra"),
+    changed: t("细节变化", "Changed"),
+    same: t("一致", "Unchanged"),
+  };
+  const reasons = {
+    read: t("读取失败，请重新选择文件。", "Could not read this file. Choose it again."),
+    large: t("超出文件大小、网址数或结构限制。", "A file size, entry or structure limit was exceeded."),
+    folder: t("目录层级不完整，请重新导出。", "Unclear folder structure. Export the file again."),
+    depth: t("目录超过 48 层。", "Folder tree exceeds 48 levels."),
+    none: t("没有找到可用的网页书签。", "No supported web bookmarks found."),
+    encoding: t("请使用 UTF-8 编码的文本或书签 HTML。", "Choose a UTF-8 list or bookmarks HTML file."),
+    empty: t("文件是空的。", "Empty file."),
+    output: t("选中的记录太多，请分批保存。", "Select fewer entries for each download."),
+    select: t("请先勾选要保存的记录。", "Select at least one entry."),
+    roundtrip: t("文件复核未通过，请逐条查看。", "Could not recheck this output. Review the entries."),
+    bad: t(
+      "无法处理文件，请确认浏览器允许本地脚本。",
+      "Could not process the file. Check that scripts can run locally.",
+    ),
+  };
+  const skipLabels = {
+    private: t("地址含登录信息或不完整", "private or incomplete URL"),
+    syntax: t("格式不支持", "unrecognized line"),
+    scheme: t("非网页地址", "non-web address"),
+    layout: t("附加结构", "other structure"),
+    prose: t("其他文字", "other text"),
+  };
+  const defaults = [$("infoA").textContent, $("infoB").textContent];
+  const files = { A: null, B: null };
+  let worker,
+    sourceURL,
+    one = false,
+    demo = true,
+    counts,
+    sizes,
+    tab = "missing",
+    page = 0,
+    selected = 0,
+    partial = false,
+    writing = false,
+    focusReport = false;
+  function terminate() {
+    if (worker) worker.terminate();
+    if (sourceURL) URL.revokeObjectURL(sourceURL);
+    worker = null;
+    sourceURL = null;
+  }
+  function start() {
+    terminate();
+    writing = false;
+    counts = null;
+    set("loading", "");
+    set("downloadStatus", "");
+    set("skipcounts", "");
+    set("lines", "");
+    $("okPartial").checked = false;
+    $("cards").replaceChildren();
+    $("counts").replaceChildren();
+    hide("fail");
+    hide("report");
+    hide("waiting", demo);
+    for (const [index, side] of ["A", "B"].entries()) {
+      const file = files[side];
+      $("side" + side).classList.toggle("chosen", Boolean(file));
+      const amount = file ? fmt(Math.ceil(file.size / 1024)) + " KiB" : "";
+      set("info" + side, file ? t("文件已选 · ", "File chosen · ") + amount : defaults[index]);
+      set("get" + side, file ? t("更换", "Replace") : t("选择文件", "Choose file"));
+    }
+    hide("clear", !files.A && !files.B);
+    const loadOne = one && !demo;
+    if (!demo && (!files.A || (!one && !files.B))) {
+      set(
+        "loading",
+        !files.A
+          ? t("请选择原列表 A。", "Choose the original list A.")
+          : t("请再选择目标文件 B。", "Choose the destination export B."),
+      );
+      return;
+    }
+    const source = demo ? FIXTURE.a : files.A;
+    const dest = demo ? FIXTURE.b : loadOne ? null : files.B;
+    set("loading", t("正在本机读取…", "Reading locally…"));
+    try {
+      sourceURL = URL.createObjectURL(new Blob([WORKER], { type: "text/javascript" }));
+      const current = new Worker(sourceURL);
+      worker = current;
+      current.onmessage = (event) => {
+        if (worker === current) onData(event.data);
+      };
+      current.onerror = () => {
+        if (worker === current) onData({ action: "error", kind: "bad" });
+      };
+      async function prepare() {
+        let side = "A";
+        async function bytes(file) {
+          if (file === null || typeof file === "string") return file;
+          if (file.size > 32 * 1024 * 1024) throw { kind: "large" };
+          return file.arrayBuffer();
+        }
+        try {
+          const a = await bytes(source);
+          if (worker !== current) return;
+          side = "B";
+          const b = await bytes(dest);
+          if (worker === current)
+            current.postMessage(
+              { action: "open", a, b },
+              [a, b].filter((v) => v instanceof ArrayBuffer),
+            );
+        } catch (error) {
+          if (worker === current) onData({ action: "error", side, kind: error.kind || "read" });
+        }
+      }
+      prepare();
+    } catch {
+      onData({ action: "error", kind: "bad" });
+    }
+  }
+  function showFileMode(single) {
+    one = single;
+    $("single").setAttribute("aria-pressed", one);
+    $("both").setAttribute("aria-pressed", !one);
+    hide("sideB", one);
+    $("inputs").classList.toggle("single", one);
+    set(
+      "hint",
+      one
+        ? t(
+            "选择 Markdown、每行一条的网址列表，或书签 HTML。确认预览后，可另存选中的网页书签。",
+            "Choose Markdown, a list of web addresses or bookmarks HTML. Review and save selected links.",
+          )
+        : t(
+            "先导出原列表，再从目标浏览器导出一份书签 HTML。选好后会在本页自动核对。",
+            "Export the original list, then export bookmarks HTML from the destination browser. Choose both to compare locally.",
+          ),
+    );
+  }
+  function switchMode(single, stay = false) {
+    showFileMode(single);
+    if (!stay) files.B = null;
+    demo = false;
+    focusReport = false;
+    start();
+  }
+  $("single").onclick = () => {
+    if (!one) switchMode(true);
+  };
+  $("both").onclick = () => {
+    if (one) switchMode(false);
+  };
+  $("convert").onclick = () => switchMode(true);
+  $("start").onclick = () => switchMode(false, true);
+  function reset(focus) {
+    files.A = files.B = null;
+    showFileMode(false);
+    demo = true;
+    focusReport = focus;
+    start();
+  }
+  $("clear").onclick = () => reset(false);
+  $("reset").onclick = () => reset(true);
+  $("demo").onclick = (e) => {
+    e.preventDefault();
+    reset(true);
+  };
+  function choose(side, file) {
+    if (!file) return;
+    demo = false;
+    files[side] = file;
+    focusReport = false;
+    start();
+  }
+  for (const side of ["A", "B"]) {
+    const input = $(side.toLowerCase()),
+      box = $("side" + side);
+    $("get" + side).onclick = () => input.click();
+    input.onchange = () => {
+      const f = input.files[0];
+      input.value = "";
+      choose(side, f);
+    };
+    box.ondragover = (e) => {
+      e.preventDefault();
+      box.classList.add("drag");
+    };
+    box.ondragleave = () => box.classList.remove("drag");
+    box.ondrop = (e) => {
+      e.preventDefault();
+      box.classList.remove("drag");
+      if (e.dataTransfer.files.length === 1) choose(side, e.dataTransfer.files[0]);
+      else {
+        set("fail", t("一次只放一份文件。", "Drop one file at a time."));
+        hide("fail", false);
+      }
+    };
+  }
+  function choices() {
+    const blocked = partial && !$("okPartial").checked;
+    $("save").disabled = !selected || blocked || writing;
+    set(
+      "save",
+      one
+        ? t("下载书签 HTML", "Save bookmarks HTML")
+        : demo
+          ? t(
+              "下载 " + fmt(selected) + " 条示例",
+              "Save " + fmt(selected) + " sample" + (selected === 1 ? "" : "s"),
+            )
+          : t("下载选中缺项", "Save selected gaps"),
+    );
+    set(
+      "saveTitle",
+      t(
+        "已选 " + fmt(selected) + " / " + fmt(sizes.missing) + " 条",
+        fmt(selected) + " of " + fmt(sizes.missing) + " selected",
+      ),
+    );
+    const text = one
+      ? t("会保留识别到的标题和文件夹结构。", "Keeps the recognized titles and folders.")
+      : t(
+          "如果全部追加且没有合并，目标列表将从 " +
+            fmt(counts.arrival) +
+            " 条变为 " +
+            fmt(counts.arrival + selected) +
+            " 条。",
+          "If all additions are kept, the destination grows from " +
+            fmt(counts.arrival) +
+            " to " +
+            fmt(counts.arrival + selected) +
+            ".",
+        );
+    set(
+      "saving",
+      blocked ? t("请先复核上方未计入的行。", "Review the skipped lines above first.") : text,
+    );
+  }
+  function metrics(items) {
+    $("counts").replaceChildren(
+      ...items.map(([label, n, cls]) => {
+        const c = el("div", undefined, cls);
+        c.append(el("span", label), el("b", fmt(n)));
+        return c;
+      }),
+    );
+  }
+  function header() {
+    const c = counts;
+    set(
+      "kind",
+      demo
+        ? t("示例 · 旅行书签", "Example · Travel bookmarks")
+        : one
+          ? t("本地文件 · 预览", "Local list · Preview")
+          : t("本地文件 · A 对 B", "Local files · A vs B"),
+    );
+    set(
+      "result",
+      one
+        ? t("可转成书签的条目", "Links ready to convert")
+        : c.missing
+          ? t(
+              "还缺 " + fmt(c.missing) + " 条",
+              "Missing " + fmt(c.missing) + (c.missing === 1 ? " bookmark" : " bookmarks"),
+            )
+          : partial
+            ? t("已识别的地址均有对应项", "All recognized links matched")
+            : t("原列表的地址和份数都找到了", "Every original occurrence is covered"),
+    );
+    metrics(
+      one
+        ? [
+            [t("可导出", "Recognized"), c.source],
+            [t("跳过", "Skipped"), c.omittedSource],
+          ]
+        : [
+            [t("A 原列表", "A · Original"), c.source],
+            [t("B 到达", "B · Arrival"), c.arrival],
+            [t("配上", "Matched"), c.covered],
+            [t("缺项", "Missing"), c.missing, c.missing ? "loss" : ""],
+            [t("多出", "Extra"), c.extra],
+          ],
+    );
+    hide("filters", one);
+    hide("savePanel", sizes.missing === 0);
+    for (const el of document.querySelectorAll("[data-tab]")) {
+      const k = el.dataset.tab;
+      el.textContent = names[k] + " " + fmt(sizes[k]);
+      el.disabled = !sizes[k];
+    }
+    set(
+      "explain",
+      one
+        ? t(
+            "下载后，使用目标浏览器的导入书签功能。建议先把现有书签另存一份。",
+            "Save the current bookmarks first. Then import the new HTML file in the destination browser.",
+          )
+        : t(
+            "按地址逐份配对。" +
+              fmt(c.absent) +
+              " 条的地址没找到，" +
+              fmt(c.fewer) +
+              " 条的地址仍在但份数少了。",
+            "One match per copy. " +
+              fmt(c.absent) +
+              " missing with no matching address, " +
+              fmt(c.fewer) +
+              " missing where another copy remains.",
+          ),
+    );
+  }
+  function showOmitted(records) {
+    partial = records.length > 0;
+    hide("partial", !partial);
+    if (!partial) return;
+    const describes = records.map(
+      (r) =>
+        r.side +
+        " · " +
+        Object.entries(r.skipped)
+          .filter(([, count]) => count)
+          .map(([code, count]) => skipLabels[code] + " " + fmt(count))
+          .join(" / "),
+    );
+    set("skipcounts", describes.join(" • "));
+    set(
+      "lines",
+      t("行号举例　", "Example line numbers · ") +
+        records.map((r) => r.side + " " + r.samples.map((x) => fmt(x.line)).join(" / ")).join(" • "),
+    );
+  }
+
+  function showEntries(view, pageNumber = 0, action = "list", want = false) {
+    tab = view;
+    page = Math.min(Math.max(0, pageNumber), Math.max(0, Math.ceil(sizes[view] / 12) - 1));
+    hide("selection", view !== "missing");
+    for (const n of document.querySelectorAll("[data-tab]"))
+      n.setAttribute("aria-pressed", view === n.dataset.tab);
+    worker.postMessage({ action, want, tab, page });
+  }
+  function card(row) {
+    const { x, y, where, what, raw, chosen, index, fewer } = row;
+    const key = x || y;
+    const c = el("div", undefined, "entry");
+    if (tab === "missing") {
+      const select = el("input");
+      select.type = "checkbox";
+      select.checked = chosen;
+      select.setAttribute(
+        "aria-label",
+        t("选择第 " + key.line + " 行 ", "Choose line " + key.line + " ") + key.title,
+      );
+      select.onchange = () => worker.postMessage({ action: "one", index, want: select.checked });
+      c.append(select);
+    }
+    const main = el("div", undefined, "content"),
+      headline = el("div", undefined, "name");
+    headline.append(el("b", key.title));
+    let badges = [];
+    if (one) badges.push(t("可转换", "Ready"));
+    else if (tab === "missing")
+      badges.push(fewer ? t("少一份", "One copy short") : t("没找到地址", "Address missing"));
+    else if (tab === "extra") badges.push(t("新列表多出", "Extra in B"));
+    else if (tab === "changed") {
+      if (where) badges.push(t("目录变化", "Folder"));
+      if (what) badges.push(t("改名", "Title"));
+      if (raw) badges.push(t("写法变化", "Spelling"));
+    } else badges.push(t("一致", "Same"));
+    for (const badge of badges) headline.append(el("span", badge, "badge " + (one ? "same" : tab)));
+    main.append(headline);
+    const path = (x) => (x.folders.length ? x.folders.join("  /  ") : t("根目录", "Root"));
+    main.append(
+      el("p", (x ? "A" : "B") + " · " + fmt(key.line) + "　" + path(key) + "　·　" + key.host, "sub"),
+    );
+    if (x && y && (where || what))
+      main.append(
+        el("p", "B · " + fmt(y.line) + "　" + (what ? y.title + "　·　" : "") + path(y), "sub"),
+      );
+    const detail = el("details");
+    detail.append(el("summary", t("查看完整地址", "Show full address")));
+    if (x) detail.append(el("p", "A　" + x.raw, "literal"));
+    if (y) detail.append(el("p", "B　" + y.raw, "literal"));
+    main.append(detail);
+    c.append(main);
+    return c;
+  }
+  function onData(m) {
+    if (m.action === "error") {
+      const msg =
+        (m.side ? m.side + " · " : "") +
+        (m.line ? t("第 " + m.line + " 行。", "Line " + m.line + ". ") : "") +
+        (reasons[m.kind] || reasons.bad);
+      if (m.writing) {
+        writing = false;
+        choices();
+        set("downloadStatus", msg);
+      } else {
+        set("fail", msg);
+        hide("fail", false);
+        hide("report");
+        set("loading", "");
+        terminate();
+      }
+      return;
+    }
+    if (m.action === "file") {
+      writing = false;
+      choices();
+      download(
+        one ? "bookmarks.html" : demo ? "sample-missing.html" : "missing-bookmarks.html",
+        m.text,
+        "text/html",
+      );
+      set(
+        "downloadStatus",
+        t(
+          "已生成含 " + fmt(m.count) + " 条书签的文件。",
+          "Prepared " + fmt(m.count) + " entries for download.",
+        ),
+      );
+      return;
+    }
+    if (m.action === "summary") {
+      selected = m.selected;
+      counts = m.counts;
+      sizes = m.sizes;
+      showOmitted(m.partial);
+      header();
+      choices();
+      showEntries(Object.keys(names).find((k) => sizes[k]));
+    } else if (m.action === "list") {
+      if (m.page !== page || m.tab !== tab) return;
+      selected = m.selected;
+      const n = sizes[tab],
+        begin = 12 * page + 1,
+        end = Math.min(12 * (page + 1), n);
+      set("listcap", fmt(begin) + "–" + fmt(end) + " / " + fmt(n));
+      $("cards").replaceChildren(...m.rows.map(card));
+      $("prev").disabled = !page;
+      $("next").disabled = end === n;
+      hide("pages", n <= 12);
+      set("page", fmt(page + 1) + " / " + fmt(Math.ceil(n / 12)));
+      choices();
+      set("loading", "");
+      hide("report", false);
+      if (focusReport) {
+        focusReport = false;
+        $("report").focus();
+        $("report").scrollIntoView();
+      }
+    } else if (m.action === "choice") {
+      selected = m.selected;
+      choices();
+    }
+  }
+  for (const n of document.querySelectorAll("[data-tab]")) n.onclick = () => showEntries(n.dataset.tab);
+  for (const [id, want] of [
+    ["selectAll", true],
+    ["selectNone", false],
+  ])
+    $(id).onclick = () => showEntries(tab, page, "all", want);
+  $("prev").onclick = () => {
+    showEntries(tab, page - 1);
+    $("cards").scrollIntoView();
+  };
+  $("next").onclick = () => {
+    showEntries(tab, page + 1);
+    $("cards").scrollIntoView();
+  };
+  $("okPartial").onchange = choices;
+  $("save").onclick = () => {
+    if (!selected || writing || (partial && !$("okPartial").checked)) return;
+    writing = true;
+    choices();
+    set("downloadStatus", t("正在回读核对…", "Rechecking output…"));
+    worker.postMessage({ action: "save" });
+  };
+  $("numbers").onclick = () =>
+    download(
+      demo ? "example-counts.json" : "bookmark-counts.json",
+      JSON.stringify({ example: demo ? 1 : 0, ...counts }, null, 2) + "\n",
+      "application/json",
+    );
+  illustration();
+  reset(false);
+})();
+</script>
+</body>
+</html>

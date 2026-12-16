@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="%lang%">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%hash%'; style-src 'unsafe-inline'; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>%title%</title>
+<meta name="description" content="%description%">
+<link rel="canonical" href="%url%">
+<link rel="alternate" hreflang="en" href="%web%">
+<link rel="alternate" hreflang="zh-Hans" href="%web%zh/">
+<meta property="og:title" content="%title%">
+<meta property="og:type" content="website">
+<meta property="og:description" content="%description%">
+<meta property="og:url" content="%url%">
+<meta property="og:image" content="%web%%cover%">
+<meta property="og:image:alt" content="[[原来和新列表各有八条，其中两条没找到。|Both lists have eight bookmarks. Two original entries are missing.]]">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cpath fill='%23ffb747' d='M2 8H21V33L11 27L2 33Z'/%3E%3Cpath fill='%232e469c' d='M9 1H28V26L18 20L9 26Z'/%3E%3C/svg%3E">
+<style>%css%</style>
+</head>
+<body>
+<a class="skip" href="#files">[[跳至本地文件|Skip to files]]</a>
+<header class="wrap">
+ <a href="%site%" class="word"><svg aria-hidden="true" width="30" height="34" viewBox="0 0 30 34"><path fill="#ffb747" d="M2 8H21V33L11 27L2 33Z"/><path fill="#2e469c" d="M9 1H28V26L18 20L9 26Z"/></svg>Bring the Rest</a>
+ <nav aria-label="[[导航|Navigation]]"><button id="offline">[[保存离线版|Save offline]]</button><a href="%repo%">GitHub ↗</a><a lang="[[en|zh-Hans]]" href="%other%">[[English|中文]]</a></nav>
+</header>
+<main class="wrap">
+ <section class="lead">
+  <div class="leadText">
+   <p class="cap"><i aria-hidden="true"></i>[[书签迁移核对 · 本机运行|Local bookmark check]]</p>
+   <h1>[[导出 8 条，导入 8 条，|Eight in. Eight out.]]<br><em>[[怎么少了 2 条？|Two missing.]]</em></h1>
+   <p>[[拿原列表对照新浏览器实际保存的书签。即使总数相同，也能找到丢失的网址和少存的副本，单独补回。|Compare your original list with an export from the new browser. Find missing links and lost copies, then bring over just those entries.]]</p>
+   <div class="actions">
+    <a class="btn primary" id="start" href="#files">[[核对我的书签|Check my bookmarks]] ↓</a>
+    <a class="btn" id="convert" href="#files">[[转成书签 HTML|Convert a list]]</a>
+   </div>
+  </div>
+  <div class="postcard" id="story" aria-label="[[虚构示例|Invented example]]" role="group">
+    <div class="stamp"><span>[[示例 · 周末旅行|Demo · Weekend trip]]</span><span id="stamp">[[缺 2 条|2 missing]]</span></div>
+    <div class="ribbon"><b>[[原列表|Original]]</b><strong>08</strong></div>
+    <div class="tiles" id="fromTiles" aria-hidden="true"></div>
+    <div class="ribbon"><b id="targetLabel">[[新浏览器|New browser]]</b><strong id="toCount">08</strong></div>
+    <div class="tiles" id="toTiles" aria-hidden="true"></div>
+    <p id="illustration" role="status">[[03 和 04 不见了。两条新书签刚好填平总数。|03 and 04 are gone. Two new links keep the count at eight.]]</p>
+    <div class="storyActions"><button id="repairDemo" aria-pressed="false">[[试着补回两条|Try adding the two]]</button><a href="#report" id="demo">[[逐条看|See the list]] ↓</a></div>
+  </div>
+ </section>
+ <noscript>[[请启用 JavaScript，或在仓库下载命令行版。|Enable JavaScript or download the CLI from GitHub.]]</noscript>
+ <section id="files" class="paper" aria-labelledby="filetitle">
+   <div class="row wrapSmall"><h2 id="filetitle">[[你的书签|Your bookmarks]]</h2>
+    <div class="switch" role="group" aria-label="[[任务|Task]]">
+     <button id="both" aria-pressed="true">[[核对两份|Compare two]]</button>
+     <button id="single" aria-pressed="false">[[转换一份|Convert one]]</button>
+    </div>
+   </div>
+   <p class="guide" id="hint">[[先导出原列表，再从目标浏览器导出一份书签 HTML。选好后会在本页自动核对。|Export the original list, then export bookmarks HTML from the destination browser. Choose both to compare locally.]]</p>
+   <div class="picks" id="inputs">
+    <div class="drop" id="sideA">
+     <span class="letter" aria-hidden="true">A</span>
+     <div><h3>[[原列表|Original list]]</h3>
+      <p id="infoA">[[书签 HTML、Markdown 或网址列表|Bookmarks HTML, Markdown or web links]]</p></div>
+     <input type="file" id="a" accept=".html,.htm,.md,.markdown,.txt" hidden>
+     <button class="btn" id="getA" aria-label="[[选择原列表|Choose original list]]">[[选择文件|Choose file]]</button>
+    </div>
+    <div class="drop" id="sideB">
+     <span class="letter" aria-hidden="true">B</span>
+     <div><h3>[[目标浏览器导出|Destination export]]</h3>
+     <p id="infoB">[[书签 HTML，也支持同类列表|Bookmarks HTML or another list]]</p></div>
+     <input type="file" id="b" accept=".html,.htm,.md,.markdown,.txt" hidden>
+     <button class="btn" id="getB" aria-label="[[选择目标列表|Choose destination list]]">[[选择文件|Choose file]]</button>
+    </div>
+   </div>
+   <div class="row notes">
+    <span>[[支持 HTTP 和 HTTPS · 每份 32 MiB / 50,000 条以内|HTTP &amp; HTTPS · Up to 32 MiB and 50,000 entries each]]</span>
+    <button class="link" id="clear" hidden>[[清空两份文件|Clear both files]]</button>
+   </div>
+   <p id="loading" role="status"></p><p id="fail" role="alert" hidden></p>
+   <details class="help"><summary>[[如何从 Arc、Chrome 或 Firefox 导出？|Export from Arc, Chrome or Firefox]]</summary>
+     <p><b>Arc</b> · [[按|Follow the ]]<a href="https://resources.arc.net/hc/en-us/articles/25583851606039-How-Do-I-Export-My-Data-from-Arc">[[官方说明|official instructions]] ↗</a>[[保存 Arc Data Export.md。用“转换一份”生成浏览器书签文件，先检查预览和跳过数。Arc 的画板须另行保存。| to save Arc Data Export.md. Try Convert one, review the preview and check the skipped lines. Save Easels separately.]]</p>
+     <p><b>Chrome</b> · <a href="https://support.google.com/chrome/answer/96816">[[打开书签管理器，在菜单中选导出书签|Open Bookmark Manager and choose Export bookmarks from its menu]] ↗</a></p>
+     <p><b>Firefox</b> · <a href="https://support.mozilla.org/en-US/kb/export-firefox-bookmarks-to-backup-or-transfer">[[在管理书签里选导入和备份，再导出为 HTML|Open Manage Bookmarks, then Import and Backup, then Export Bookmarks to HTML]] ↗</a></p>
+     <p>[[使用你手动导出的普通文件。请勿选择浏览器配置、账户资料或备份数据库。只要切换到核对模式，就能重新载入导出的目标列表。|Use ordinary files you export yourself. Keep browser profiles, account data and backup databases separate. Switch to Compare two to recheck the destination export.]]</p>
+   </details>
+ </section>
+ <section id="report" aria-labelledby="result" tabindex="-1">
+   <div class="row wrapSmall"><div><p id="kind" class="cap"></p><h2 id="result"></h2></div>
+    <button class="btn" id="numbers">[[保存纯计数|Save counts only]]</button>
+   </div>
+   <div class="counts" id="counts"></div>
+   <div id="partial" hidden><h3>[[有内容未计入|Some lines were skipped]]</h3>
+    <p id="skipcounts"></p><p id="lines"></p>
+    <label><input id="okPartial" type="checkbox">[[我已查看这些行，仍要导出选中的可读书签。|I reviewed these lines and want to export the selected readable entries.]]</label>
+   </div>
+   <p class="guide" id="explain"></p>
+   <div id="filters" class="filters" role="group" aria-label="[[查看记录|View entries]]">
+    <button data-tab="missing"></button><button data-tab="extra"></button>
+    <button data-tab="changed"></button><button data-tab="same"></button>
+   </div>
+   <div class="row listbar">
+    <div id="selection"><button id="selectAll" class="link">[[全选|Select all]]</button><button id="selectNone" class="link">[[清空选择|Select none]]</button></div>
+    <span id="listcap"></span>
+   </div>
+   <div class="cards" id="cards"></div>
+   <div class="pagination" id="pages"><button class="btn" id="prev">[[上一页|Previous]]</button><span id="page"></span><button class="btn" id="next">[[下一页|Next]]</button></div>
+   <div class="savePanel" id="savePanel">
+    <div class="row wrapSmall"><div><h3 id="saveTitle"></h3><p id="saving"></p></div>
+      <button class="btn primary" id="save"></button></div>
+    <p>[[文件含所选完整网址、标题和文件夹，请保存在可信位置。用浏览器的书签导入功能载入。保留原件，再导出一份 B 复查。|Includes selected URLs, titles and folders. Keep it private. Use the browser’s bookmark import command, keep the original and export B again to recheck.]]</p>
+   </div>
+   <p id="downloadStatus" role="status"></p>
+   <div class="actions secondary"><button class="link" id="demoA">↓ [[示例 A · 原始 Markdown|Sample A · Markdown]]</button><button class="link" id="demoB">↓ [[示例 B · 到达的 HTML|Sample B · HTML]]</button></div>
+ </section>
+ <div id="waiting" class="again" hidden><button id="reset" class="link">[[清空并回到示例|Clear and show the demo]]</button></div>
+ <section class="scope">
+   <h2>[[它核对了什么？|What gets checked?]]</h2>
+   <details><summary>[[同一网址收藏了三次，怎么配对？|What if I saved a link three times?]]</summary>
+    <p>[[一份只能对上一份。先配地址、路径和标题都一致的，再优先同文件夹、同标题，最后按出现顺序。同网址少存的份数计入缺项。移动过的文件夹只标出差异。若新浏览器自动包了一层目录，许多条目都会显示路径变化。|Each copy matches once. First reserve identical address, folder path and title. Then prefer the same folder, then the same title, then file order. Shortages count as missing. A browser adding a wrapper folder can flag many paths as changed.]]</p>
+    <p>[[目标里原先就有的书签也参与匹配。这个检查回答“现在能否找到”，无法区分是谁导入的，也无法判断网页还在不在。|Pre-existing bookmarks in the destination also count. This checks what is present now. It cannot tell who imported it or whether the page still works.]]</p>
+   </details>
+   <details><summary>[[中文、参数和页内定位会保留吗？|What about Unicode, queries and page anchors?]]</summary>
+    <p>[[按浏览器标准 URL 写法配对。主机名大小写、默认端口、路径中的点段与中文编码可能被规范化，原写法变化会另列。保留查询串、顺序、跟踪参数和 # 后的内容，也区分 /doc 和 /doc/。不判断服务器是否把两种地址指向同一页面。|Pairs by browser URL serialization. It can normalize hostname case, default ports, dot segments and Unicode. Changed spellings appear separately. Queries, parameter order, tracking tags, fragments and the difference between /doc and /doc/ stay significant. The server may treat some addresses as equivalent.]]</p>
+   </details>
+   <details><summary>[[支持的文件格式和限制|Supported files and limits]]</summary>
+    <p>[[UTF-8。支持常见 Netscape 书签 HTML，每条锚点和文件夹标题各占一行。也支持每行一条网址、尖括号网址或简单的 Markdown 链接，可用列表符号。一级到六级 # 标题作为文件夹。缺标题时用主机名。|Use UTF-8. Common Netscape bookmarks HTML with one anchor or folder heading per line, or a plain URL, angle-bracket URL or simple Markdown link per line with optional bullets. Headings with one to six # signs set folders. A missing title becomes the hostname.]]</p>
+    <pre>[[# 旅行|# Travel]]
+## [[周末|Weekend]]
+- [Map](https://example.org/map?day=2)
+- https://example.net/guide#city</pre>
+    <p>[[缩进不创建目录。复杂 Markdown、非网页链接、带登录信息的网址、图标、标签、空目录和浏览历史不在恢复范围内。请检查跳过的行和最终文件。Arc 用例依据公开格式和合成样例，未用真实账号验证。|Indentation does not create folders. Complex Markdown, non-web addresses, URLs with sign-in details, icons, tags, empty folders and browsing history are outside recovery. Check skipped lines and the final file. Arc support is based on the documented format and synthetic examples. No real Arc account was tested.]]</p>
+   </details>
+   <details><summary>[[实测、隐私与源码|Tests, privacy and source]]</summary>
+    <p>[[8 组合成列表经全新桌面 Firefox 配置导入再导出。4 组人为设为总数相同却有缺项。34 条缺项中有 19 条的网址仍在，少的是副本。将到达列表与补回项合并重测，补 34 条可找全原列表。改为拼入 168 条完整原列表也能找全，会多出 134 份。实际浏览器对重复导入的处理可能不同。|Eight synthetic pairs ran through new desktop Firefox profiles. Four deliberately had equal counts and missing entries. For 19 of the 34 gaps, another copy of the link remained. Combining the arrivals with 34 selected additions covered the originals. Appending all 168 originals also worked, with 134 more copies. Manual import behavior can differ.]] <a href="%repo%/study/">[[复跑实验|Reproduce]] ↗</a></p>
+    <p>[[文件只在本页处理，页面不打开收藏的网址。加载托管页和外部链接会联网。离线版只含示例、程序和许可。导出的书签可能带有私人查询参数。|Files stay on this page. Bookmark destinations are never contacted. Loading the hosted page and following external links use the network. The offline copy contains only code, examples and licensing. Exported bookmarks may carry private query parameters.]] <a href="%repo%">GitHub ↗</a></p>
+   </details>
+ </section>
+</main>
+<footer class="wrap">
+ <div class="row wrapSmall"><a href="%site%">← [[核对笔记附件|Compare note attachments]]</a><span>Bring the Rest · tryu-ai</span></div>
+ <details><summary>[[开源许可|License]] · Apache-2.0</summary><pre>%license%</pre></details>
+</footer>
+<script>%script%</script>
+</body>
+</html>
